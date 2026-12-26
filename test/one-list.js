@@ -20,7 +20,7 @@ const check = (what, ok, got) => { console.log((ok ? 'ok   ' : 'FAIL ') + what +
     if (answers[url]) { r.setHeader('Content-Type', 'application/json'); return r.end(JSON.stringify(answers[url])); }
     fs.readFile(path.join(web, name), (e, b) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader('Content-Type', types[path.extname(name)] || 'application/octet-stream'); r.end(b); });
   }).listen(0);
-  const browser = await chromium.launch(), at = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || (require('fs').existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined) }), at = `http://127.0.0.1:${server.address().port}`;
   const open = async (url, width, height) => { const p = await browser.newPage({ viewport: { width, height } }); p.on('pageerror', e => check('no script error', false, e.message)); await p.goto(at + url); await p.waitForTimeout(300); return p; };
   const time = Date.parse('2026-12-23T10:05:00+05:30'), row = (ids, title, text) => ({ ids, title, text, time });
   const view = { can: true, count: 3, security: true, played: 2, groups: [

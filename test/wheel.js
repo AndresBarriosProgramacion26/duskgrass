@@ -5,7 +5,7 @@ const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
 const srv = http.createServer((q, r) => { const f = path.join(web, q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(204); return r.end(); }
   r.writeHead(200, { 'Content-Type': types[f.split('.').pop()], 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'" }); r.end(fs.readFileSync(f)); }).listen(0);
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 440, height: 440 }, deviceScaleFactor: 2 });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (require('fs').existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined) }), p = await b.newPage({ viewport: { width: 440, height: 440 }, deviceScaleFactor: 2 });
   let bad = 0; const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log('WRONG', what, 'gives', JSON.stringify(got), 'not', JSON.stringify(want)); } };
   p.on('pageerror', e => { bad++; console.log('ERROR', String(e)); }); p.on('console', m => { if (m.type() === 'error') { bad++; console.log('ERROR', m.text()); } });
   await p.goto(`http://127.0.0.1:${srv.address().port}/wheel.html?demo`); await p.evaluate(w => show(w), model);

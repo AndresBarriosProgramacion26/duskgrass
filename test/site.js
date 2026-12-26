@@ -9,7 +9,7 @@ const srv = http.createServer((q, r) => { let f = path.join(site, decodeURICompo
   if (!f.startsWith(site) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(f); bytes += b.length; r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); r.end(b); }).listen(0);
 let bad = 0; const check = (name, ok) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'WRONG ') + name); };
 (async () => {
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] }), base = `http://127.0.0.1:${srv.address().port}`;
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (require('fs').existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] }), base = `http://127.0.0.1:${srv.address().port}`;
   for (const [name, w, h, motion] of [['desk', 1440, 900, 'no-preference'], ['phone', 390, 700, 'no-preference'], ['still', 390, 700, 'reduce']]) {
     const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: motion }); p.setDefaultTimeout(60000);
     p.on('pageerror', e => check('no script error: ' + e.message, false)); p.on('console', m => m.type() === 'error' && check('no console error: ' + m.text().slice(0, 160), false));

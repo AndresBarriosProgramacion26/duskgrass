@@ -3,12 +3,12 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
 const out = process.argv[2] || os.tmpdir(), site = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-'));
 fs.cpSync(['../release/public/docs', '../docs'].map(d => path.join(__dirname, d)).find(d => fs.existsSync(path.join(d, 'site.css'))), site, { recursive: true });   // the demo page takes its letters from the site
 execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-I', path.join(__dirname, '../release/demo.py'), path.join(__dirname, '..'), path.join(site, 'try')]);
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const srv = http.createServer((q, r) => { let f = path.join(site, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep) || f.endsWith('/')) f += 'index.html';
-  if (!f.startsWith(site) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': types[path.extname(f)] }); r.end(fs.readFileSync(f)); }).listen(0);
+  if (!f.startsWith(site) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }).listen(0);
 let bad = 0; const check = (name, ok) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'WRONG ') + name); };
 (async () => {
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (require('fs').existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
   const base = `http://127.0.0.1:${srv.address().port}`;
   const open = async (w, h) => { const p = await b.newPage({ viewport: { width: w, height: h } }); p.setDefaultTimeout(60000);
     p.on('pageerror', e => check('no script error: ' + e.message, false)); p.on('console', m => m.type() === 'error' && check('no console error: ' + m.text().slice(0, 160), false));
