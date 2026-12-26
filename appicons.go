@@ -31,6 +31,12 @@ type mark struct {
 	data []byte
 }
 
+// knownMark is the icon-table name for a common program that the table knows by another name.
+var knownMark = map[string]string{
+	"Mozilla Firefox":     "Firefox",
+	"Mozilla Thunderbird": "Thunderbird",
+}
+
 // markOf finds the mark of a program by the name the bar or the lists show for it.
 func markOf(name string) (mark, bool) {
 	marks.Lock()
@@ -39,7 +45,13 @@ func markOf(name string) (mark, bool) {
 		return m, true
 	}
 	var m mark
-	if svg, ok := icons.Glyph(name); ok {
+	svg, ok := icons.Glyph(name)
+	if !ok {
+		if a, has := knownMark[name]; has {
+			svg, ok = icons.Glyph(a)
+		}
+	}
+	if ok {
 		m = mark{"image/svg+xml", svg}
 	} else if own := ownIcon(whereIs(name)); own != nil {
 		icons.OneInk(own)
