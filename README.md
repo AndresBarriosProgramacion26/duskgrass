@@ -68,6 +68,7 @@ Not tried at all: real games and anti-cheat, a standard (non-administrator) acco
 
 ## Known faults
 
+- It can open as a plain window without its bar, and Escape then closes it. This was seen on one PC on 26 December and is not confirmed for 0.6.0.
 - The ask box can still make a small change without asking first. In its last test on fresh made-up requests, 2 of 20 changes nobody wanted ran anyway. None of them deleted, sent, bought or installed anything, or changed security.
 - "Switch to light mode" and "set my time zone to London" ask first and say "It was not clear that you asked for this", though you did.
 - Asking to open a program a minute after removing it can open nothing and still be recorded as done.
