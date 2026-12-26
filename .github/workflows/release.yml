@@ -28,9 +28,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
       - name: Build
         run: sh release/build.sh . "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY"
+      - run: cp ../Duskgrass-Setup.exe . # attest refuses a path with '..' in it
       - uses: actions/attest@v4
         with:
-          subject-path: ${{ github.workspace }}/../Duskgrass-Setup.exe
+          subject-path: Duskgrass-Setup.exe
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
