@@ -25,7 +25,7 @@ let bad = 0; const check = (name, ok) => { if (!ok) bad++; console.log((ok ? 'ok
     await p.screenshot({ path: path.join(out, `site-${name}-till.jpg`), type: 'jpeg', quality: 80 });
     await p.getByRole('link', { name: 'TRY THE REAL SCREEN' }).click(); await p.frameLocator('iframe').locator('#today .row').first().waitFor();
     check(name + ': the receipt leads into the demo', p.url().endsWith('/try/')); await p.screenshot({ path: path.join(out, `site-${name}-demo.jpg`), type: 'jpeg', quality: 80 });
-    await p.getByRole('link', { name: 'Duskgrass, back to the start' }).click(); await p.getByRole('link', { name: 'try it ↓' }).click(); await p.waitForTimeout(1200);
+    await p.getByRole('link', { name: 'Duskgrass, back to the start' }).click(); await p.getByRole('link', { name: 'try it ↓' }).click(); await p.waitForFunction(() => Math.abs(document.querySelector('#try').getBoundingClientRect().top) < 200, null, { timeout: 15000 }).catch(() => {});   // a slow machine scrolls slowly
     check(name + ': try it goes down to the ways to try', await p.locator('#try').evaluate(e => Math.abs(e.getBoundingClientRect().top) < 200));
     await p.screenshot({ path: path.join(out, `site-${name}-try.jpg`), type: 'jpeg', quality: 80 }); await p.close();
   }

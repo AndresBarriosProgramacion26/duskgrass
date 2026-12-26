@@ -38,6 +38,7 @@ const check = (what, ok, got) => { console.log((ok ? 'ok   ' : 'FAIL ') + what +
     await p.evaluate(() => { window.receive('notices', { can: true, count: 0, groups: [] }); window.receive('faults', []); });
     check(w + ': and nothing when there is nothing', /Nothing is waiting/.test(await p.textContent('#today')), await p.textContent('#today'));
     await p.evaluate(([s, v]) => { window.receive('state', s); window.receive('notices', v); window.receive('page', 'waiting'); }, [state, view]); await p.waitForTimeout(900);
+    await p.waitForFunction(() => /Call the supplier[\s\S]*/.test(document.querySelector('#open').textContent) && /No internet/.test(document.querySelector('#open').textContent) && /things need you now/.test(document.querySelector('#open').textContent), null, { timeout: 15000 }).catch(() => {});   // a slow machine reads its lists later
     const all = await text();
     check(w + ': one page holds what waits, what broke and what programs sent', /Call the supplier/.test(all) && /No internet/.test(all) && /Are you on tonight/.test(all), all);
     check(w + ': protection is above everything', await p.evaluate(() => { const l = [...document.querySelectorAll('.left.cardlist > *')]; return /Firewall/.test(l[0].textContent) && /Threat found/.test(l[1].textContent); }));
