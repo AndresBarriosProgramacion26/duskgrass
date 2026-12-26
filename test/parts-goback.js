@@ -1,0 +1,38 @@
+// Go back: updates and earlier versions of files on one page. Run by parts.js.
+module.exports = ({ group, check, answers, sent }) => group('goback', async ({ page, shot }) => {
+  const v = (id, when) => ({ id, when, size: '2 KB' });
+  let on = false; answers.do = {}; answers.answer = {};
+  answers.updatehistory = () => [{ id: 'h1', name: 'Example Viewer', kind: 'program', what: '23 Dec, 2.0 to 2.1', back: true }, { id: 'h2', name: 'Example fix', kind: 'windows-update', what: '22 Dec', back: false, noway: 'Windows keeps this one' }];
+  let done = [{ id: 'b1', what: 'Volume 30', when: '10:12' }]; answers.asked = () => done; answers['asked/undo'] = () => { done = []; return { ok: true }; };
+  answers.filehistory = q => { const files = [{ name: 'prices.csv', folder: 'C:\\Example\\Documents', versions: [v('f2', '24 Dec, 10:05'), v('f1', '23 Dec, 09:00')] }, { name: 'letter.txt', folder: 'C:\\Example\\Desktop', gone: true, versions: [v('f3', '24 Dec, 09:30')] }].filter(f => f.name.includes(q.get('q') || ''));
+    return { on, files: on ? files : [], stopped: on && !q.get('q') ? '24 Dec at 08:00' : '', last: on && !q.get('q') ? [files[0]] : undefined, note: on ? 'Not kept, so there is no way back for them: 2 too large' : '', checks: ['This month: said no to an AI 2 of 9 times it asked, stopped one 1, took back 3'] }; };
+  answers.changes = () => ({ on: true, list: [{ id: '#c1', name: 'Default printer', what: 'Example A → Example B', when: '24 Dec, between 10:00 and 10:10', who: 'Windows does not record who', back: 'Put it back' }, { id: '#c2', name: 'Windows', what: '24H2 build 1.1 → 24H2 build 1.2', when: '23 Dec, between 09:00 and 09:10', who: 'Windows Update', why: 'Windows keeps this one' }, { id: '#c3', name: 'Default speakers', what: 'Example C → Example D', when: '24 Dec, between 11:00 and 11:10', who: 'Windows does not record who', back: 'Put it back', routine: true }] });
+  const p = await page(), t = () => p.innerText('.backlist'), waitFor = r => p.waitForFunction(r => new RegExp(r).test(document.querySelector('.backlist')?.innerText), r);
+  await p.evaluate(() => receive('page', 'pc')); await p.getByRole('button', { name: 'Go back', exact: true }).click(); await waitFor('Example Viewer');
+  check('what the box changed is listed', /Done from the box[\s\S]*Volume 30/.test(await t()), await t()); sent.length = 0; await p.getByRole('button', { name: /^Volume 30/ }).click(); await p.locator('.backlist').getByRole('button', { name: 'Undo' }).click(); await waitFor('^(?![\\s\\S]*Volume 30)');
+  check('and taken back by its id', sent[0]?.[0] === 'asked/undo' && sent[0][1].id === 'b1', JSON.stringify(sent));
+  await p.evaluate(() => receive('did', { id: 'b2', what: 'Mode Work', when: '10:13' })); check('a change from the box shows a line with Undo', await p.waitForFunction(() => /Mode Work/.test(document.body.innerText) && /Undo/.test(document.body.innerText)).then(() => true, () => false));
+  sent.length = 0; await p.keyboard.press('Control+z'); await p.waitForTimeout(150); check('Ctrl+Z takes it back', sent.some(s => s[0] === 'asked/undo' && s[1].id === 'b2'), JSON.stringify(sent));
+  answers['asked/keep'] = () => ({ ok: true }); sent.length = 0; await p.evaluate(() => receive('keeptest', { id: 't1', say: 'the song is cool' }));
+  check('a correction is offered as a test, and nothing is sent unasked', /Keep “the song is cool” as a test\?/.test(await p.innerText('#jobs')) && !sent.some(s => s[0] === 'asked/keep'), await p.innerText('#jobs'));
+  await p.getByRole('button', { name: 'Keep it' }).click(); await p.waitForTimeout(150); check('Keep it names the offer', sent.some(s => s[0] === 'asked/keep' && s[1].id === 't1'), JSON.stringify(sent));
+  check('off: it says that a changed file has no way back', /not being kept, so a file that is changed now has no way back/.test(await t()), await t());
+  await waitFor('What changed on this PC');
+  check('a change says what, when and who', /Default printer[\s\S]*Example A → Example B\. 24 Dec, between 10:00 and 10:10\. Windows does not record who/.test(await t()), await t());
+  check('one that cannot be put back says why', /Windows Update\. Windows keeps this one/.test(await t()), await t());
+  check('a routine change is left out and counted', !/Example C/.test(await t()) && /1 routine change is hidden/.test(await t()), await t());
+  await p.getByRole('button', { name: 'Show them' }).click(); check('one tap shows it, with its way back', /Example C → Example D/.test(await t()) && await p.getByRole('button', { name: /^Default speakers/ }).count() === 1, await t());
+  sent.length = 0; await p.getByRole('button', { name: /^Default printer/ }).click(); await shot(p, 'goback-changes'); await p.getByRole('button', { name: 'Put it back' }).click(); await p.waitForTimeout(80); check('putting a change back asks by its id', sent[0]?.[1].what === 'change-back' && sent[0][1].name === '#c1', JSON.stringify(sent));
+  check('how often the person stepped in is shown', /You and AI[\s\S]*said no to an AI 2 of 9/.test(await t()), await t());
+  check('an update with no way back says so', /Windows keeps this one/.test(await t()));
+  sent.length = 0; await p.getByRole('button', { name: 'Keep earlier versions of my files' }).click(); await p.waitForTimeout(80); check('turning it on goes through the question', sent[0]?.[1].what === 'versions-on', JSON.stringify(sent));
+  sent.length = 0; await p.getByRole('button', { name: /^Example Viewer/ }).click(); await p.locator('.backlist').getByRole('button', { name: 'Go back' }).click(); await p.waitForTimeout(80); check('taking an update back asks by its id', sent[0]?.[1].what === 'go-back' && sent[0][1].name === 'h1', JSON.stringify(sent));
+  on = true; await p.fill('.name', 'x'); await p.fill('.name', ''); await waitFor('prices\\.csv');
+  check('after a sudden stop, what was saved last is shown', /stopped without shutting down[\s\S]*Work that was not saved is lost[\s\S]*prices\.csv/.test(await t()), await t());
+  check('what could not be kept is said, and a deleted file is marked', /2 too large[\s\S]*No longer there/.test(await t()), await t());
+  await p.fill('.name', 'letter'); await p.waitForFunction(() => !/prices/.test(document.querySelector('.backlist').innerText)); sent.length = 0;
+  await p.getByRole('button', { name: /^letter\.txt/ }).click(); await shot(p, 'goback'); await p.getByRole('button', { name: '24 Dec, 09:30, 2 KB' }).click(); await p.waitForTimeout(80); check('bringing a version back names it', sent[0]?.[1].what === 'file-back' && sent[0][1].name === 'f3', JSON.stringify(sent));
+  answers.filehistory = () => ({ on: true, files: [{ name: 'new.txt', folder: 'C:\\Example\\Documents', versions: [v('f4', '24 Dec, 11:00:00')] }] });
+  check('a copy made while the page is open shows by itself', await p.waitForFunction(() => /new\.txt/.test(document.querySelector('.backlist').innerText), null, { timeout: 9000 }).then(() => true, () => false));
+  await p.close();
+});

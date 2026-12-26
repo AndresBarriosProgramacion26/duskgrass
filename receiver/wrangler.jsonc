@@ -1,0 +1,10 @@
+// The receiver, see worker.js and PRIVACY.md. Not set up anywhere yet: database_id is filled in when it is.
+{
+  "name": "duskgrass-usage",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false }, // no request logs are kept
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "duskgrass-usage", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "triggers": { "crons": ["17 3 * * *"] }
+}

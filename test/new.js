@@ -1,0 +1,18 @@
+// Tries the sound and network page and a note with a picture through Duskgrass's own address, without a window. Says no names. node test/new.js [Duskgrass-try.exe]
+const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib');
+const dir = path.join(__dirname, '..'), file = path.join(os.tmpdir(), 'field-new-' + process.pid), sleep = ms => new Promise(r => setTimeout(r, ms));
+const now = new Date(), home = path.join(os.homedir(), 'Documents', 'Captures', String(now.getFullYear()), String(now.getMonth() + 1).padStart(2, '0')), list = () => { try { return fs.readdirSync(home); } catch { return []; } };
+const f = spawn(path.join(dir, process.argv[2] || 'Duskgrass.exe'), ['--apart', '--serve=' + file], { stdio: 'ignore' });
+const crc = b => zlib.crc32(b), part = (t, d) => { const n = Buffer.alloc(4), c = Buffer.alloc(4), x = Buffer.concat([Buffer.from(t), d]); n.writeUInt32BE(d.length); c.writeUInt32BE(crc(x)); return Buffer.concat([n, x, c]); };
+const head = Buffer.alloc(13); head.writeUInt32BE(8, 0); head.writeUInt32BE(8, 4); head[8] = 8; head[9] = 2;
+const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), part('IDAT', zlib.deflateSync(Buffer.alloc(8 * 25, 90))), part('IEND', Buffer.alloc(0))]);
+(async () => {
+  for (let i = 0; i < 50 && !fs.existsSync(file); i++) await sleep(100);
+  await sleep(200); const url = new URL(fs.readFileSync(file, 'utf8')), headers = { Cookie: 'k=' + url.searchParams.get('k'), 'X-Field': '1', 'Content-Type': 'application/json' };
+  fetch(url.origin + '/events', { headers }).catch(() => {}); const post = async (p, b) => { const r = await fetch(url.origin + p, { method: 'POST', headers, body: JSON.stringify(b) }); return r.status + ' ' + (await r.text()).trim(); }, links = async () => (await fetch(url.origin + '/links', { headers })).json();
+  const t = Date.now(), l = await links(); console.log('links after ms', Date.now() - t, '| sound', JSON.stringify(l.sound), '| outputs', l.outputs.length, 'in use', l.outputs.filter(o => o.on).length, '| Wi-Fi adapter', l.hasWifi, 'known networks', l.wifi?.length, 'connected shown', l.wifi?.filter(w => w.on).length, 'range seen', l.range);
+  const o = l.outputs.find(o => o.on); if (o) console.log('choosing the output already in use:', await post('/do', { what: 'output', name: o.id })); console.log('an unknown output is refused:', await post('/do', { what: 'output', name: 'x' })); console.log('an unknown network is refused:', await post('/do', { what: 'wifi', name: 'no such network' }));
+  if (l.sound && !l.sound.mute) { const v = l.sound.level, up = Math.min(100, v + 1); await post('/do', { what: 'volume', name: String(up) }); const a = (await links()).sound.level; await post('/do', { what: 'volume', name: String(v) }); console.log('volume', v, '->', a, '->', (await links()).sound.level); }
+  const before = list(); console.log('note with a picture:', await post('/note', { text: 'Duskgrass picture test', picture: png.toString('base64'), here: true })); const mine = list().filter(n => !before.includes(n)); console.log('files made:', mine.map(n => path.extname(n)).sort().join(' '), '| picture unchanged:', mine.some(n => n.endsWith('.png') && fs.readFileSync(path.join(home, n)).equals(png)));
+  await sleep(5000); for (const n of mine) fs.unlinkSync(path.join(home, n)); console.log('left behind:', fs.readdirSync(path.join(dir, 'data')).filter(n => /^note-/.test(n)).length);
+})().catch(e => console.log('FAILED', String(e))).finally(() => { f.kill(); try { fs.unlinkSync(file); } catch {} process.exit(); });

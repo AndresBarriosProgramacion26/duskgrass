@@ -1,0 +1,13 @@
+name: A bug
+description: Something went wrong. Security problems go through the Security tab, not here.
+body:
+  - type: textarea
+    attributes: { label: What you did and what happened, description: Leave out names, paths and anything private }
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: The report from Duskgrass
+      description: If Duskgrass made one, paste it here. It starts "Duskgrass:" and the kind. Read it first, because everything here is public.
+      render: text
+  - type: input
+    attributes: { label: Windows version and Duskgrass version }

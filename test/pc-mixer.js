@@ -1,0 +1,8 @@
+// The volume of each program and the microphone. It only reads. Run by pc.js.
+module.exports = async ({ check, get, post, sleep, wine }) => {
+  const m = await get('mixer'); if (m.error) return check('mixer: it says why not', /plugged in|did not answer/.test(m.error), m.error);
+  check('mixer: names and levels', m.voices.every(v => v.name && v.level >= 0 && v.level <= 100) && Array.isArray(m.mics) && (!m.mics.length || m.mics.some(x => x.on) && m.mic?.level >= 0), JSON.stringify(m)); const doing = (what, name) => post('do', { what, name });
+  let w = await doing('program-volume', 'nothing like this|40'); check('mixer: only a program that has sound', (/plays no sound/.test(w) || wine && !m.voices.length) && !!await doing('program-volume', 'x|400'), w); check('mixer: only a real microphone', /not connected/.test(await doing('mic-use', 'x')) && !!await doing('mic', '101'));
+  if (!wine || !m.voices.length) return; const v = m.voices.find(v => v.name !== 'Windows sounds') || m.voices[0]; let e = await doing('program-volume', v.name + ' 35'); let n = (await get('mixer')).voices.find(x => x.name === v.name); check('mixer: one program changes', !e && n.level === 35, e + JSON.stringify(n));
+  e = await doing('program-volume', v.name + '|off'); n = (await get('mixer')).voices.find(x => x.name === v.name); check('mixer: and goes off', !e && n.mute === true && n.level === 35, e + JSON.stringify(n)); await doing('program-volume', v.name + '|on'); if (m.mic) { e = await doing('mic', 'off'); const q = (await get('mixer')).mic; await doing('mic', 'on'); check('mixer: the microphone goes off and on', !e && q.mute === true && (await get('mixer')).mic.mute === false, e + JSON.stringify(q)); }
+};

@@ -1,0 +1,6 @@
+{
+  "RT_GROUP_ICON": { "#2": { "0409": "icon.ico" } },
+  "RT_MANIFEST": { "#1": { "0409": { "description": "Duskgrass, the desktop of this PC", "minimum-os": "win10", "execution-level": "as invoker", "dpi-awareness": "per monitor v2" } } },
+  "RT_VERSION": { "#1": { "0000": { "fixed": { "file_version": "0.4.0.0", "product_version": "0.4.0.0" }, "info": { "0409": {
+    "FileDescription": "Duskgrass, a desktop for Windows", "ProductName": "Duskgrass", "FileVersion": "0.4.0", "ProductVersion": "0.4.0", "InternalName": "Duskgrass", "OriginalFilename": "Duskgrass.exe", "Comments": "Not code signed." } } } } }
+}

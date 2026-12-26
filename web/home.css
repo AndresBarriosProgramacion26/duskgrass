@@ -1,0 +1,18 @@
+/* Home: the clock, one box to ask in, three things to do, and the areas in one row. The rest is in the bar and Start. */
+.at-glance #time{transform:translate(calc(var(--w,1920px)/2 - 84px - 50%),24px);text-align:center}
+#glance #finder{left:560px;right:auto;width:800px!important;top:326px;z-index:3}
+#glance #results,#glance #reply{bottom:auto;top:74px}
+#glance #today{left:560px;width:800px;top:418px;transition:opacity .2s ease-out}
+#glance #today .row{font-size:21px}#glance #today .row small{font-size:17px}
+#glance:has(#results.on,#reply.on) #today{opacity:0;pointer-events:none}
+#glance #areas{left:84px;right:84px;top:752px!important;grid-template-columns:repeat(8,1fr);gap:20px!important;text-align:center;transition:opacity .2s ease-out}
+#glance .area{height:auto!important;padding:10px 6px!important;border-radius:9px;justify-content:flex-start;align-items:center;transition:background .2s}
+#glance .area:hover,#glance .area:focus-visible{background:rgba(227,215,219,.09)}
+#glance .area h2,#glance .area p{width:100%;text-align:center}
+#glance .area h2{font-size:21px}#glance .area p:not(:last-child){display:none}
+#glance:has(#reply.on .panel) #areas{opacity:0;pointer-events:none}
+#glance #windows{display:none}
+/* only the mode that is on, until it is pointed at */
+#modes{left:84px;top:26px;height:auto;gap:22px}
+#modes button:not(.on){display:none}#modes:hover button,#modes:focus-within button{display:block}
+#modes:not(:has(.on)):not(:empty):before{content:"Modes"}#modes:hover:before,#modes:focus-within:before{display:none}

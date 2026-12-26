@@ -1,0 +1,8 @@
+// Screens, power and Wi-Fi. A test copy refuses to change any of them, and this checks that too. Run by pc.js.
+module.exports = async ({ check, get, post, wine, sleep, got }) => {
+  const doing = (what, name = '') => post('do', { what, name }), p = await get('power'); check('power: read', !p.error && Array.isArray(p.plans) && Array.isArray(p.screens) && (wine || p.plans.some(x => x.on) && p.rest.sleep >= 0), JSON.stringify(p).slice(0, 400));
+  const s = p.screens[0]; if (s) check('screen: its picture and its best', s.now.w > 0 && s.now.hz > 0 && s.best.w * s.best.h >= s.now.w * s.now.h && s.modes.length > 0, JSON.stringify([s.now, s.best, s.modes.length])); check('screen: only what it can show', !!await doing('picture', '1|99999x1@1') && !!await doing('picture', 'x'));
+  if (s) check('screen: a test changes nothing', /Not in a test/.test(await doing('picture', `${s.id}|${s.modes[0].w}x${s.modes[0].h}@${s.modes[0].hz}`))); for (const w of ['lock', 'sleep']) check(`power: a test does not ${w}`, /Not in a test/.test(await doing(w))); check('power: only its own times', !!await doing('power', 'sleep|7') && !!await doing('power', 'plan|x'));
+  const e = await doing('shut-down'); await sleep(200); const q = got.asks?.at(-1); check('power: shutting down asks first', !e && q?.title === 'Shut the PC down?', e + JSON.stringify(q)); if (q) check('power: and a test does not do it', /Not in a test/.test(await post('answer', { id: q.id, yes: true })));
+  const n = await get('wifi', { scan: 0 }); check('wifi: read', Array.isArray(n.list) && typeof n.has === 'boolean', JSON.stringify(n)); check('wifi: a test joins nothing', /Not in a test/.test(await post('wifi', { name: 'x', password: 'y' })));
+};

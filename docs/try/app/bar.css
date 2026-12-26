@@ -1,0 +1,27 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#12060a;color:#e3d7db;font:15px/1 "Segoe UI Variable Text","Segoe UI",Inter,sans-serif;user-select:none;cursor:default}
+body{display:flex;align-items:center;padding:0 18px}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{position:relative;height:100%;flex:none;font:inherit;font-size:calc(15px*var(--larger,1));color:inherit;background:none;border:0;padding:0 13px;cursor:default;white-space:nowrap;isolation:isolate;transition:color .2s}
+/* the button reaches the edge of the screen, its light does not */
+button:before{content:"";position:absolute;inset:6px 2px;z-index:-1;border-radius:9px;transition:background .2s}
+button:hover{color:#fff}button:hover:before{background:rgba(227,215,219,.11)}button:active:before{background:rgba(227,215,219,.18)}button:empty{display:none}
+button:focus-visible{outline:2px solid rgba(255,224,214,.75);outline-offset:-6px;border-radius:14px}
+#time{font-size:calc(21px*var(--larger,1));font-weight:300;color:#f8f2f4;font-variant-numeric:tabular-nums}
+#next,#needs,#flash,#offline,#signs{color:#ffe0d6}
+#signs:not(:empty):after{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:3px;background:#d6605a}
+#open .idle{color:#aab2ca}
+@media (forced-colors:active){button:focus-visible{outline-color:Highlight}#open .on:after,#signs:not(:empty):after{background:Highlight}}
+#home{display:grid;place-items:center;padding:0 12px}#home svg{width:22px;height:22px;fill:none;stroke:#d6605a;stroke-width:1.8;stroke-linecap:round}
+#open{position:relative;flex:1;min-width:0;height:100%;display:flex;justify-content:flex-start;overflow:hidden;margin-left:8px}
+#open button{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#open .mark{width:15px;height:15px;margin-right:8px;vertical-align:-3px;opacity:.72;transition:opacity .2s}#open button:hover .mark,#open .on .mark{opacity:1}
+#open .on{color:#fff}#open .on:after{content:"";position:absolute;left:13px;right:13px;bottom:9px;height:2px;border-radius:1px;background:#d6605a}
+#icons{display:flex;height:100%;flex:none}#icons button{padding:0 7px;display:grid;place-items:center}#icons img{width:18px;height:18px;display:block}
+#asks,#notices.warn{color:#fff;background:rgba(168,31,36,.55)}
+/* somebody small, see visitor.js */
+.visitor{position:fixed;left:-33px;bottom:0;width:57px;height:26px;overflow:visible;pointer-events:none;fill:#8e1d23}
+.visitor .pale{fill:#d9a196}.visitor .leg{fill:none;stroke:#8e1d23;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 0;animation:step .62s ease-in-out infinite alternate}.visitor .far{stroke:#5e1217}
+.visitor .n2,.visitor .n3{animation-direction:alternate-reverse}.visitor .tail{transform-origin:20px 15px;animation:sway 1.24s ease-in-out infinite alternate}.visitor .head{transform-origin:44px 13px;transition:transform .6s ease-in-out}
+.visitor.rests .leg{animation:none}.visitor.rests .head{transform:rotate(-13deg)}
+@keyframes step{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}

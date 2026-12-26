@@ -1,0 +1,44 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "about": "The private network between this PC and your other machines",
+  "talk": "command",
+  "places": ["%ProgramFiles%\\Tailscale\\tailscale.exe"],
+  "exe": "tailscale",
+  "touches": { "net": ["internet"], "run": ["tailscale"], "uses": ["network-settings"] },
+  "abilities": [
+    {
+      "id": "status",
+      "says": "see whether the private network (Tailscale) is connected and which of the owner's machines are online",
+      "level": "reads",
+      "label": "Look again",
+      "steps": [{ "args": ["status", "--json"] }],
+      "show": {
+        "title": "{BackendState|Running=Connected;Stopped=Disconnected;NeedsLogin=Signed out;Starting=Connecting}",
+        "rows": "Peer.*",
+        "name": "{HostName}",
+        "detail": "{OS} · {Online|true=Online;false=Offline}",
+        "buttons": ["connect", "disconnect"],
+        "when": { "connect": "BackendState=Stopped", "disconnect": "BackendState=Running" }
+      }
+    },
+    {
+      "id": "connect",
+      "says": "connect the private network (Tailscale). It asks first",
+      "level": "asks",
+      "label": "Connect",
+      "ask": { "title": "Connect to your private network?", "yes": "Connect", "lines": ["Your other machines can reach this PC again"] },
+      "steps": [{ "args": ["up", "--timeout=20s"] }],
+      "done": "The private network is connected"
+    },
+    {
+      "id": "disconnect",
+      "says": "disconnect the private network (Tailscale). It asks first",
+      "level": "asks",
+      "label": "Disconnect",
+      "ask": { "title": "Disconnect from your private network?", "yes": "Disconnect", "lines": ["Anything that reaches your server or another machine this way stops until you connect again"] },
+      "steps": [{ "args": ["down"] }],
+      "done": "The private network is disconnected"
+    }
+  ]
+}

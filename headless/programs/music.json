@@ -1,0 +1,54 @@
+{
+  "id": "music",
+  "name": "mpv",
+  "title": "Music",
+  "about": "From your Music folder, played by mpv with no window",
+  "talk": "pipe",
+  "places": ["%LOCALAPPDATA%\\Microsoft\\WinGet\\Links\\mpv.exe", "%ProgramFiles%\\mpv\\mpv.exe", "%ProgramFiles%\\MPV Player\\mpv.exe"],
+  "exe": "mpv",
+  "start": {
+    "args": ["--idle=yes", "--no-video", "--force-window=no", "--no-terminal", "--no-config", "--load-scripts=no", "--ytdl=no", "--input-ipc-server={pipe}"],
+    "idleMinutes": 2,
+    "busy": { "property": "idle-active", "is": false }
+  },
+  "touches": { "files": ["music"], "run": ["mpv"], "uses": ["sound"] },
+  "abilities": [
+    {
+      "id": "play",
+      "says": "play songs from the owner's Music folder with no window. Name is words from the song, album or artist, or everything",
+      "level": "runs",
+      "label": "Play",
+      "starts": true,
+      "takes": { "files": { "folder": "music", "kinds": [".mp3", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".wma"], "all": "everything" } },
+      "steps": [{ "each": ["loadfile", "{file}", "append"] }, { "send": ["set_property", "pause", false] }],
+      "first": ["loadfile", "{file}", "replace"],
+      "done": "Playing"
+    },
+    {
+      "id": "now",
+      "says": "see what the music player is playing",
+      "level": "reads",
+      "label": "Now playing",
+      "stopped": "Nothing is playing",
+      "steps": [
+        { "send": ["get_property", "idle-active"], "as": "idle" },
+        { "send": ["get_property", "media-title"], "as": "title" },
+        { "send": ["get_property", "metadata/by-key/artist"], "as": "artist" },
+        { "send": ["get_property", "pause"], "as": "pause" },
+        { "send": ["get_property", "playlist-pos-1"], "as": "at" },
+        { "send": ["get_property", "playlist-count"], "as": "of" }
+      ],
+      "show": {
+        "title": "{title|or=Nothing is playing}",
+        "note": "{artist}",
+        "detail": "{pause|true=Paused;false=Playing} · {at} of {of}",
+        "buttons": ["pause", "next", "stop"],
+        "when": { "detail": "idle=false", "pause": "idle=false", "next": "idle=false", "stop": "idle=false" }
+      }
+    },
+    { "id": "pause", "says": "pause the music, or go on with it", "level": "runs", "label": "Pause or play", "stopped": "Nothing is playing", "steps": [{ "send": ["cycle", "pause"] }] },
+    { "id": "next", "says": "go to the next song", "level": "runs", "label": "Next", "stopped": "Nothing is playing", "steps": [{ "send": ["playlist-next", "force"] }] },
+    { "id": "previous", "says": "go back to the song before", "level": "runs", "label": "Previous", "stopped": "Nothing is playing", "steps": [{ "send": ["playlist-prev", "force"] }] },
+    { "id": "stop", "says": "stop the music and close the player", "level": "runs", "label": "Stop", "stopped": "Nothing is playing", "quits": true, "done": "The music is stopped" }
+  ]
+}

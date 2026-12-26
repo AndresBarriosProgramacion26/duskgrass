@@ -1,0 +1,62 @@
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(fonts/courierprime.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(fonts/courierprime-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(fonts/gochihand.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"VT323";src:url(fonts/vt323.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:#12060a;color:#f4ecef;font:17px/1.6 "Courier Prime","Courier New",monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#opening{position:relative;height:100vh;height:100svh;overflow:hidden}
+#desk{position:absolute;left:50%;top:50%;width:390px;height:780px;transform-origin:50% 50%;color:#171314;user-select:none;-webkit-user-select:none;pointer-events:none}
+#desk>*{pointer-events:auto}
+.paper{position:absolute;box-sizing:border-box;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+#flyer{left:20px;top:22px;width:350px;height:262px;background:#f4f2ea;transform:rotate(-1.3deg);padding:10px 18px}
+#flyer h1{margin:0;font:400 122px/.98 Anton,Impact,sans-serif;letter-spacing:.01em}
+#flyer h1 span{display:block;font-size:44px;line-height:1.05}
+#flyer p{margin:8px 0 0;font:14px/1.32 "Courier Prime","Courier New",monospace}
+.tape{position:absolute;width:96px;height:26px;background:rgba(216,201,150,.78);top:-12px;left:128px;transform:rotate(3deg)}
+#found{position:absolute;right:22px;top:2px;z-index:4;font:40px/.95 "Gochi Hand",cursive;color:#b3202a;transform:rotate(12deg);opacity:0;pointer-events:none}
+#scrap{left:30px;top:300px;width:330px;height:292px;transform:rotate(1.6deg);background:#f2c21c;clip-path:polygon(0 3%,8% 0,19% 2.5%,31% .5%,44% 2.8%,57% 0,70% 2.4%,83% .4%,92% 2.6%,100% .8%,100% 100%,0 100%);padding:14px 0 0;touch-action:pan-y;cursor:crosshair}
+#scrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.job{display:block;width:100%;height:58px;border:0;background:none;padding:0 0 0 24px;text-align:left;font:38px/58px "Gochi Hand",cursive;white-space:nowrap;color:#171314;cursor:crosshair;touch-action:pan-y}
+.job:nth-of-type(2){padding-left:52px}.job:nth-of-type(3){padding-left:30px}.job:nth-of-type(4){padding-left:44px}
+.job.done{color:rgba(23,19,20,.48)}
+.job:focus-visible{outline:3px dashed #171314;outline-offset:-6px}
+.hand{font:22px/1 "Gochi Hand",cursive;margin:8px 0 0 24px}
+#go{position:absolute;left:20px;bottom:14px;display:flex;gap:8px}
+#go a{font:700 14px/44px "Courier Prime",monospace;color:#f4ecef;background:#12060a;padding:0 10px;text-decoration:underline}
+#name{position:absolute;right:20px;bottom:14px;font:24px/44px Anton,sans-serif;color:#f4ecef;letter-spacing:.04em;text-shadow:0 2px 8px #000}
+#till:focus{outline:none}#get:focus-visible,#till a:focus-visible,#till button:focus-visible{outline:3px dashed #f2c21c;outline-offset:2px}
+#till{position:absolute;left:44px;top:0;width:302px;background:#f4f2ea;color:#171314;font:21px/1.12 VT323,monospace;padding:22px 18px 22px;box-sizing:border-box;transform:translateY(-110%) rotate(-1deg);visibility:hidden;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));z-index:3}
+#till.out{visibility:visible;transform:translateY(0) rotate(-1deg)}
+#till::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#f4f2ea 50%,transparent 50%) 0 0/12px 10px,linear-gradient(225deg,#f4f2ea 50%,transparent 50%) 0 0/12px 10px}
+#till h2{margin:0;text-align:center;font:400 38px/1 VT323,monospace}
+#till .r{display:flex;justify-content:space-between;gap:8px}
+#till hr{border:0;border-top:2px dashed #171314;margin:8px 0}
+#till .big{text-align:center;font-size:44px;line-height:1.05}
+#till a,#till button{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:22px/44px VT323,monospace;text-align:center;border:2px solid #171314;border-radius:0;color:#171314;background:none;cursor:pointer;text-decoration:none;padding:0}
+#till a{background:#171314;color:#f4f2ea}
+#thread{position:absolute;left:338px;top:262px;width:52px;height:170px;touch-action:none;cursor:grab;z-index:2;overflow:visible}
+@media (prefers-reduced-motion:no-preference){#till{transition:transform 1.6s steps(22,end),visibility 0s 1.6s}#till.out{transition:transform 1.6s steps(22,end),visibility 0s}#found{transition:opacity .6s 1.2s}}
+.said{position:absolute;left:-9999px}
+/* below the first screen: the same paper on the same field */
+#below{position:relative;background:linear-gradient(rgba(18,6,10,0),rgba(18,6,10,.9) 120px);padding:48px 20px 96px}
+#below section{max-width:760px;margin:0 auto 72px}
+#below h2{font:400 clamp(38px,9vw,64px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+#below h3{font:700 22px/1.2 "Courier Prime",monospace;margin:40px 0 6px}
+#below p{max-width:40em}
+#below a{color:#f0a9a0}
+#below video,#below img{display:block;width:100%;height:auto;margin-top:24px;border:8px solid #f4f2ea;box-sizing:border-box;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+#below .note{font-size:15px;color:#d9ccd2}
+#below a.btn{display:inline-block;padding:0 20px;font:700 16px/48px "Courier Prime",monospace;background:#f4f2ea;color:#171314;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+#below .sheet{color:#171314;padding:28px 22px;box-sizing:border-box;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+#below .sheet a{color:#8e1820}
+#below .sheet a.btn{background:#171314;color:#f4ecef}
+#below .sheet small{font-size:15px}
+#below .try-paper{background:#f4f2ea}
+#below h2.yellow{display:inline-block;background:#f2c21c;clip-path:polygon(0 8px,8% 0,19% 7px,31% 2px,44% 8px,57% 0,70% 7px,83% 1px,92% 8px,100% 2px,100% 100%,0 100%);padding:18px 16px 6px;rotate:-1deg}
+#below .paper-sheet{background:#f4f2ea;rotate:-.6deg}
+a:focus-visible,#below section:focus-visible,#below video:focus-visible{outline:3px dashed #f4ecef;outline-offset:3px}
+#below .sheet a:focus-visible{outline-color:#171314}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

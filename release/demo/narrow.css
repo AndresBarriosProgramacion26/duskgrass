@@ -1,0 +1,18 @@
+/* Demo only: a phone held upright. Duskgrass is made for a PC's screen, so here its parts are stacked and the page scrolls. */
+@media (max-aspect-ratio:1/1){
+html,body{height:auto!important;min-height:100%;overflow:auto!important}
+#stage{position:relative!important;zoom:1!important;width:auto!important;height:auto!important;padding:14px 16px 90px;display:flex;flex-direction:column;gap:18px}
+#stage>*,#stage .view>*,#open .title,#open .under,#open .left,#open .right,#open .awaylist,#open .noticelist,#open .cardlist,#corner,#finder,#glance #finder,#glance #today,#glance #areas,#windows,#results,#reply,#open .back{position:relative!important;inset:auto!important;width:auto!important;max-width:100%;height:auto!important;margin-left:0;margin-right:0;transform:none!important;mask-image:none!important;overflow:visible}
+#stage .view{display:none}#stage .view.on{display:flex;flex-direction:column;gap:14px}
+#labels{display:none}
+#open .awaylist,#open .noticelist{display:block!important;columns:auto!important}
+#open .awaylist>*{columns:auto!important;column-count:1!important}
+#corner{order:-3;display:flex;flex-wrap:wrap;gap:16px}
+#glance #finder{order:-2}
+#stage{text-shadow:0 1px 8px #130103}
+#clock{font-size:64px!important}
+#glance #areas,#windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#open .title{font-size:40px!important}
+#results:empty,#reply:empty{display:none}
+#open .row,#glance #today .row{font-size:18px!important}
+}

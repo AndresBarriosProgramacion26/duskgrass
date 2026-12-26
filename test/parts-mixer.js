@@ -1,0 +1,13 @@
+// How loud each program is, and the microphone. Run by parts.js.
+module.exports = ({ group, check, answers, sent, state }) => group('mixer', async ({ page, shot }) => {
+  let m = { voices: [{ name: 'Example Music', level: 40, mute: false, plays: true }, { name: 'Windows sounds', level: 100, mute: false, plays: false }, { name: 'Zen Browser', level: 80, mute: true, plays: false }], mic: { level: 70, mute: false }, mics: [{ id: 'a', name: 'Headset', on: true }, { id: 'b', name: 'Camera', on: false }] };
+  answers.mixer = () => m; answers.do = {}; answers.links = { sound: { level: 30, mute: false }, outputs: [], wifi: [], hasWifi: true, range: true };
+  const p = await page(), t = () => p.innerText('#open'); await p.evaluate(() => receive('page', 'sound')); await p.getByRole('button', { name: /^Program volumes/ }).click(); await p.waitForSelector('input[aria-label="Example Music"]');
+  check('each program has its own volume', await p.locator('.left .volume').count() === 3 && /Playing/.test(await t()) && /Zen Browser[\s\S]*Off/.test(await t()), await t()); await p.mouse.move(5, 5); await shot(p, 'mixer');
+  sent.length = 0; await p.locator('input[aria-label="Example Music"]').focus(); await p.keyboard.press('ArrowRight'); for (let i = 0; i < 60 && !sent.length; i++) await p.waitForTimeout(50); await p.waitForTimeout(150); check('one moves alone', JSON.stringify(sent) === '[["do",{"what":"program-volume","name":"Example Music|41"}]]', JSON.stringify(sent));
+  await p.waitForTimeout(3200); check('a new reading keeps the slider in hand', await p.evaluate(() => document.activeElement.getAttribute('aria-label')) === 'Example Music');
+  sent.length = 0; m = { ...m, mic: { level: 70, mute: true } }; await p.getByRole('button', { name: 'Turn off Microphone' }).click(); await p.waitForFunction(() => /Nobody can hear you/.test(document.querySelector('#open').innerText)); check('the microphone goes off', sent[0][1].what === 'mic' && sent[0][1].name === 'off');
+  sent.length = 0; await p.getByRole('button', { name: /^Camera/ }).click(); await p.waitForTimeout(60); check('another microphone', sent[0][1].what === 'mic-use' && sent[0][1].name === 'b');
+  answers.mixer = () => ({ error: 'Windows did not answer about the sound' }); await p.waitForFunction(() => /did not answer/.test(document.querySelector('#open').innerText)); check('a problem is said', true); await p.keyboard.press('Escape'); check('Esc goes back to the sound', /Sound and network/.test(await t()));
+  await p.evaluate(s => { receive('state', { ...s, hide: true }); receive('page', 'mixer'); }, state); await p.waitForTimeout(60); check('hiding hides the names', /Details are hidden/.test(await t()) && !/Example/.test(await p.innerHTML('#open'))); await p.close();
+});

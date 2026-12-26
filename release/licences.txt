@@ -1,0 +1,69 @@
+# What Duskgrass ships or fetches that is not Go code, and under which licence. test/licences.py reads this.
+# A new file or download is not accepted until it has a line here; a shipped one must be under an accepted licence.
+#
+# accept <licence>                 licences that may be inside anything Duskgrass ships
+# file   <licence> <path pattern>  a file in the repository that goes into the program or the public copy
+# hear   <licence> <name>          a file the speech engine build puts inside the program
+# fetch  <licence> <address part>  something downloaded on the person's PC or server after a yes; not shipped by us
+# module <licence> <Go module>     one module let through under a licence that is not accepted in general
+
+accept MIT
+accept BSD-2-Clause
+accept BSD-3-Clause
+accept Apache-2.0
+accept ISC
+accept 0BSD
+accept Zlib
+accept Unlicense
+accept CC0-1.0
+accept OFL-1.1
+accept CC-BY-4.0
+
+# our own work, under the repository's licence
+file MIT icon.ico
+file MIT winres/icon.ico
+file MIT release/public/docs/favicon.ico
+file MIT release/public/docs/icon.svg
+file MIT release/public/docs/media/*
+file MIT release/public/screenshots/*
+
+# lists made by test/directory.py: justdeleteme (MIT) and datenanfragen (CC0), credited in footprint/LICENSES.md
+file MIT footprint/directory.json.gz
+# the same, where the public copy has them
+file MIT docs/favicon.ico
+file MIT docs/icon.svg
+file MIT docs/media/*
+file MIT screenshots/*
+file MIT docs/try/*
+file OFL-1.1 docs/fonts/*.woff2
+# other people's
+file CC0-1.0 icons/simple.json.gz
+file OFL-1.1 web/vendor/vt323.woff2
+file OFL-1.1 release/public/docs/fonts/*.woff2
+file OFL-1.1 release/studio/story/fonts/*.woff2
+
+hear Apache-2.0 Duskgrass-hear.exe.gz
+hear Apache-2.0 sherpa-onnx-c-api.dll.gz
+hear MIT onnxruntime.dll.gz
+hear Apache-2.0 LICENSES.txt.gz
+
+# one module under a licence that is not accepted for everything. MPL-2.0 binds only its own files, which are unchanged
+# and public; it comes with the reader of 7z archives
+module MPL-2.0 github.com/hashicorp/golang-lru/v2
+
+# put inside the program when it is built
+fetch Apache-2.0 github.com/k2-fsa/sherpa-onnx/releases/download/
+# downloaded on the person's PC after a yes
+fetch CC-BY-4.0 csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/
+fetch MIT leejet/stable-diffusion.cpp/releases/download/
+fetch Apache-2.0 leejet/FLUX.2-klein-4B-GGUF/
+fetch Apache-2.0 black-forest-labs/FLUX.2-klein-4B/
+fetch Apache-2.0 unsloth/Qwen3-4B-GGUF/
+# run as containers on the person's own server, when they add the service
+fetch Apache-2.0 docker.io/gtstef/filebrowser
+fetch MPL-2.0 docker.io/syncthing/syncthing
+fetch MIT docker.io/neosmemo/memos
+fetch GPL-2.0 docker.io/jellyfin/jellyfin
+fetch GPL-3.0 docker.io/linuxserver/libreoffice
+fetch AGPL-3.0 docker.io/photoprism/photoprism
+fetch BSD-2-Clause docker.io/restic/restic

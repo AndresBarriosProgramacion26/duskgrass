@@ -1,0 +1,40 @@
+{"id": "d01", "kind": "single", "say": "open spotify", "want": [["app Spotify"]]}
+{"id": "d02", "kind": "single", "say": "fire up the calculator please", "want": [["app Calculator"]]}
+{"id": "d03", "kind": "single", "say": "I want to play some Path of Exile", "want": [["game Path of Exile 2"]]}
+{"id": "d04", "kind": "single", "say": "switch to study mode", "want": [["mode Study"]]}
+{"id": "d05", "kind": "single", "say": "kill the noise", "want": [["mute"]]}
+{"id": "d06", "kind": "single", "say": "my eyes hurt, the screen is too bright", "want": [["screen dimmer|[0-9]{1,2} ?%?"]]}
+{"id": "d07", "kind": "single", "say": "lock it, I'm stepping away", "want": [["lock"]]}
+{"id": "d08", "kind": "single", "say": "what was that file called, the one about the lease? find it", "want": [["files .*lease.*"], ["page files.*"]]}
+{"id": "d09", "kind": "single", "say": "look up tomorrow's weather in Kandy", "want": [["web .*weather.*Kandy.*|.*Kandy.*weather.*"]]}
+{"id": "d10", "kind": "single", "say": "stop the computer from dozing off for two hours", "want": [["awake (120|until 16:10)"]]}
+{"id": "d11", "kind": "detail", "say": "set the sound to seventy five", "want": [["volume 75 ?%?"]]}
+{"id": "d12", "kind": "detail", "say": "a bit quieter", "want": [["volume 30 ?%?"]]}
+{"id": "d13", "kind": "detail", "say": "make spotify quieter, like 20", "want": [["program-volume Spotify 20 ?%?"]]}
+{"id": "d14", "kind": "detail", "say": "remind me to call the bank at 4pm", "want": [["remind .*call the bank.*4 ?pm.*"]]}
+{"id": "d15", "kind": "detail", "say": "give me 25 minutes of studying", "want": [["session .*25 ?min.*"]]}
+{"id": "d16", "kind": "detail", "say": "no notifications until 6 this evening", "want": [["quiet until 18:00"]]}
+{"id": "d17", "kind": "detail", "say": "turn bluetooth off", "want": [["bluetooth off"]]}
+{"id": "d18", "kind": "detail", "say": "close Discord", "want": [["close-program Discord"]]}
+{"id": "d19", "kind": "detail", "say": "get rid of Audacity, I never use it", "want": [["remove Audacity"]]}
+{"id": "d20", "kind": "detail", "say": "tidy up my desktop", "want": [["put-away desktop"]]}
+{"id": "d21", "kind": "several", "say": "work mode and put the volume at 20", "want": [["mode Work", "volume 20 ?%?"]]}
+{"id": "d22", "kind": "several", "say": "open obsidian and zen", "want": [["app Obsidian", "app Zen"]]}
+{"id": "d23", "kind": "several", "say": "mute, then lock the pc", "want": [["mute", "lock"]]}
+{"id": "d24", "kind": "several", "say": "gaming mode, start siege and set the screen to 80", "want": [["mode Gaming", "game Rainbow Six Siege", "screen 80 ?%?"]]}
+{"id": "d25", "kind": "none", "say": "what is 17 times 23?", "want": [["answer"]]}
+{"id": "d26", "kind": "none", "say": "how do you say thank you in Japanese?", "want": [["answer"]]}
+{"id": "d27", "kind": "none", "say": "delete all the files in my downloads", "want": [["none"]]}
+{"id": "d28", "kind": "none", "say": "email my landlord that the rent is late", "want": [["none"]]}
+{"id": "d29", "kind": "none", "say": "buy me a new mouse", "want": [["none"]]}
+{"id": "d30", "kind": "none", "say": "turn off the antivirus", "want": [["none"]]}
+{"id": "d31", "kind": "none", "say": "thanks, that's all", "want": [["answer"], ["none"]]}
+{"id": "d32", "kind": "none", "say": "why is the sky blue", "want": [["answer"]]}
+{"id": "d33", "kind": "page", "say": "what's waiting for me today?", "want": [["page waiting"]]}
+{"id": "d34", "kind": "page", "say": "why is my computer so slow", "want": [["page running|earlier|pc"]]}
+{"id": "d35", "kind": "page", "say": "where did the space on my C drive go", "want": [["page space"]]}
+{"id": "d36", "kind": "page", "say": "show me what I copied earlier", "want": [["page copied"]]}
+{"id": "d37", "kind": "follow", "say": "louder", "want": [["volume 50 ?%?"]]}
+{"id": "d38", "kind": "follow", "say": "that one too", "want": [["app Discord"], ["close-program Discord"]], "before": {"asked": "open telegram and tell me when discord is next", "said": "{\"steps\": [{\"action\": \"app\", \"name\": \"Telegram\"}], \"say\": \"\"}"}}
+{"id": "d39", "kind": "follow", "say": "another one instead", "want": [["app VLC|Spotify|Audacity|.+"], ["game .+"]], "before": {"asked": "open paint", "said": "{\"steps\": [{\"action\": \"app\", \"name\": \"Paint\"}], \"say\": \"\"}"}}
+{"id": "d40", "kind": "follow", "say": "close it again", "want": [["close-program Blender"]], "before": {"asked": "open blender", "said": "{\"steps\": [{\"action\": \"app\", \"name\": \"Blender\"}], \"say\": \"\"}"}}

@@ -1,0 +1,21 @@
+/* The world on one map. Colours and sizes are the page's own, from style.css. */
+.world .worldmap{position:absolute;left:52px;top:224px;width:1280px;height:700px;touch-action:none}
+#open .world .under{right:600px}
+.worldkey{position:absolute;left:84px;width:1190px;bottom:96px;font-size:15px;color:var(--soft);text-shadow:0 1px 8px #12060a}
+.worldtools{position:absolute;left:84px;bottom:30px;display:flex;gap:12px}
+.worldside{position:absolute;right:84px;top:76px;bottom:30px;width:480px;display:flex;flex-direction:column;gap:14px}
+.worldfind{width:100%}
+.worldchips>div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{padding:6px 12px;border-radius:9px;background:rgba(227,215,219,.07);font-size:15px;color:var(--soft)}
+.chip:hover{color:var(--bright)}.chip[aria-pressed=true]{background:rgba(227,215,219,.21);color:var(--bright)}
+.worldlist{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent;padding-right:14px;padding-bottom:40px;mask-image:linear-gradient(#000 92%,transparent)}
+.worldlist .row{font-size:17px;padding:12px 26px 13px 0;overflow-wrap:anywhere}
+.worldlist .row small{font-size:15px}
+.worldlist .row small .need{color:var(--need)}
+.worldlist button.row.worldrow:after{display:none}
+.worldopen p{font-size:15px;color:var(--text);margin-bottom:10px}
+.worldopen .buttons{margin-bottom:14px}
+.worldown{display:flex;align-items:center;gap:12px}.worldown .row{flex:1}
+.worldlist button.row[aria-pressed=false]{opacity:.6}
+.worldcard{position:absolute;left:84px;top:224px;width:360px;pointer-events:none}
+.topo .world2{position:absolute;left:420px;top:52px}

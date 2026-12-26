@@ -1,0 +1,44 @@
+/* the first evening, the Power menu, the welcome back and the good night */
+#power{right:84px;top:64px;width:360px;z-index:5;padding:6px 22px 8px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);animation:rise .2s ease-out}
+#power .row:first-child{border-top:0}#power button.row:after{display:none}
+#stage.sys>:not(#sys){visibility:hidden}
+#sys{inset:0;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+#sys h1{font:300 84px/1 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif;letter-spacing:-.045em;color:var(--bright)}
+#sys p{font-size:21px;color:#d4c3c9;margin-top:22px}
+#sys.welcome,#sys.first{padding:150px 84px}#sys .rows{width:640px;margin-top:48px}#sys .buttons{margin-top:40px}#sys p.did{color:var(--text)}
+#sys.night{display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,2,4,.82)}
+@media (prefers-reduced-motion:reduce){#sys,#power{animation:none}}
+/* pages in the first screen's shape: the name where the clock is, what it holds to the right, the box to ask in below */
+#open .title{font-size:64px;top:84px}#open .under{top:168px}
+.framed #open .under{width:500px}
+.framed #open .left,.framed #open .right,#open:has(.cardlist:not(.setlist)) .cardlist{top:96px;bottom:300px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent}
+.framed #open .left,#open:has(.askarea) .cardlist.left{left:700px;width:540px}.framed #open .right,#open:has(.askarea) .cardlist.right{left:1300px;right:84px}
+.framed #open .brief,.framed #open .awaylist{left:700px;top:96px}
+.framed #open .brief{width:1000px;bottom:300px;font-size:21px}
+.framed #open .awaylist .cols{column-gap:60px}.framed #open .awaylist{bottom:370px}
+/* the one list ends higher, for what can be done with all of it */
+.framed #open .cardlist~.awaydo{position:absolute;left:700px;top:724px;bottom:auto;align-items:center;margin:0}
+#open:has(.cardlist~.awaydo) .cardlist{bottom:370px}
+.framed #open .hint{left:700px;bottom:308px}.framed #open .awaydo~.hint{display:none}/* the box below says the same */
+#open:has(.cardlist) .askarea,#open:has(.cardlist) .told{left:700px}
+.framed #open .row{font-size:21px}.framed #open .row small{font-size:17px;color:#d6c6cb}
+.framed #open input[type=range]:not(.volume){width:240px}
+.framed #finder{z-index:2}
+.framed #open .buttons{flex-wrap:wrap}.framed #open .btn{white-space:nowrap}
+.framed #open .right .buttons{gap:8px}.framed #open .right .buttons .btn{padding:0 20px}
+.framed #open .right .choices{gap:6px}.framed #open .right .choices button{padding:0 11px}
+#open:has(.told.on) .cardlist{bottom:448px}/* the answer gets its own room, over nothing */
+/* the slip at the end of the day: the day's record, as a till prints it */
+@font-face{font-family:Till;src:url(vendor/vt323.woff2) format('woff2');font-display:swap}
+#sys .slip{margin-top:30px;box-sizing:border-box;width:360px;padding:18px 22px 20px;background:#f4f2ea;color:#171314;font:22px/1.2 Till,Consolas,monospace;rotate:-1deg;animation:print .9s steps(14,end)}
+.slip-name{text-align:center;font-size:40px;line-height:1}.slip-mid{text-align:center}.slip-cut{border-top:2px dashed #171314;margin:8px 0}.slip-due{text-align:center;font-size:40px;line-height:1.05}
+.slip-pair{display:flex;justify-content:space-between;gap:10px}.slip-pair>:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slip-pair>:last-child{flex:none}
+#sys.session{display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,2,4,.82)}#sys.session .buttons{margin-top:30px}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}}
+@media (prefers-reduced-motion:reduce){#sys .slip{animation:none}}
+/* a report, and how Duskgrass is doing */
+.reportwords{display:block;width:100%;height:170px;margin:14px 0;padding:14px 16px;font:inherit;font-size:17px;color:var(--text);caret-color:var(--mark);background:rgba(213,218,234,.07);border:1px solid rgba(213,218,234,.18);border-radius:14px;resize:none}
+.reportwords:focus-visible{outline:2px solid rgba(255,224,214,.75);outline-offset:2px}
+.reporttext{margin:0;font:15px/1.55 Consolas,"Cascadia Mono",monospace;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.doinghead{margin:22px 0 4px;font-size:15px;font-weight:400;color:var(--soft)}.doinghead:first-child{margin-top:0}
+.reportcopy:disabled,.reporthub:disabled{opacity:.4}

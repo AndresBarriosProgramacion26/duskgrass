@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS usage (day TEXT NOT NULL, summary TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS usage_day ON usage (day);

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duskgrass: see what changed on your PC, and put it back</title>
+<meta name="description" content="See what changed on your Windows PC, and put it back. Open source, early beta.">
+<meta property="og:title" content="Duskgrass">
+<meta property="og:description" content="See what changed on your PC, and put it back.">
+<meta property="og:image" content="media/social-card.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<div id="opening">
+<div id="desk">
+  <section id="flyer" class="paper">
+    <div class="tape"></div>
+    <h1>LOST<span>ONE EVENING.</span></h1>
+    <p>Last seen between forty open windows. Answers to “just five more minutes”. <b>Duskgrass</b> is for the next one.</p>
+  </section>
+  <section id="scrap" class="paper" aria-label="A made-up to-do list. Cross a job off.">
+    <button class="job">reply to Sam</button><button class="job">THAT invoice</button><button class="job">back up photos</button><button class="job">water the plant</button>
+    <div class="hand" id="hint">drag your finger through one →</div>
+    <svg viewBox="0 0 330 292" aria-hidden="true"></svg>
+  </section>
+  <svg id="thread" viewBox="0 0 52 170" aria-hidden="true"><path fill="none" stroke="#e0483c" stroke-width="2.6" stroke-linecap="round"/><circle r="4.5" fill="#e0483c"/><g class="moth"></g></svg>
+  <div id="till" role="status"></div>
+  <div id="found" aria-hidden="true">found<br>it.</div>
+  <nav id="go" aria-label="Try or get Duskgrass"><a href="#try">try it ↓</a><a href="https://github.com/duskgrass/duskgrass/releases">get the beta</a></nav>
+  <div id="name">DUSKGRASS</div>
+  <div class="said" aria-live="polite" id="said"></div>
+</div>
+</div>
+<div id="below">
+  <section>
+    <h2>See what changed<br>on your PC,<br>and put it back.</h2>
+    <p>Duskgrass notes what differs in your settings, startup programs, drivers, printer, sound devices and DNS, and puts a thing back where Windows allows it. It starts noting from the day you install it. It is a program on top of Windows and does not replace it.</p>
+  <img src="media/changed.jpg" alt="A changed default printer with a button to put it back" loading="lazy">
+    <p><a class="btn" href="https://github.com/duskgrass/duskgrass/releases">Get the beta for Windows 11</a></p>
+    <video aria-label="A short film of Duskgrass" src="media/film.mp4" poster="media/year.jpg" preload="none" muted loop playsinline controls></video>
+    <p class="note">every picture here is drawn with made-up data</p>
+  </section>
+  <section id="try" class="sheet try-paper" tabindex="-1">
+    <h2 class="yellow">Try it first</h2>
+    <p>Open a made-up PC in your browser. Nothing to install. It is Duskgrass's own screen over made-up data, so there is no AI in it, and it opens no programs and touches no files.</p>
+  <a class="btn" href="try/">Try it in your browser</a>
+
+  <p>Or run the real thing in Windows Sandbox: one file, gone when you close it. It downloads the newest release from this project, checks it and installs it inside the Sandbox. No folder of yours is shared with it.</p>
+  <a class="btn" href="Duskgrass-Sandbox.wsb" download>Download the Sandbox file</a>
+  <p><small>Needs Windows Pro, Enterprise or Education with virtualisation on. Windows Home has no Sandbox. Switch it on once: search for “Turn Windows features on or off”, tick Windows Sandbox and restart. The Sandbox needs the internet, and it has not got your games, files or devices.</small></p>
+
+  <h3>In a virtual machine</h3>
+  <p>This also works from Windows Home or Linux: use a virtual machine that runs Windows 11 on an Intel or AMD processor. In it, download <code>Duskgrass-Setup.exe</code> from <a href="https://github.com/duskgrass/duskgrass/releases">Releases</a>, open it and say yes.</p>
+  <p><small>Duskgrass does not include Windows. A virtual machine needs a Windows licence of its own, or <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise">Microsoft's 90-day evaluation</a>, which is meant for IT professionals trying Windows for work.</small></p>
+  </section>
+  <section>
+    <h2>Ask in one box</h2>
+    <p>Type what you want. Programs, games, settings and files answer in the same place.</p>
+  <img src="media/find.jpg" alt="The one box, listing what matches" loading="lazy">
+  </section>
+  <section>
+    <h2>It shows you first</h2>
+    <p>Ask for your downloads to be put away and you see the list before anything moves. One Undo brings it back.</p>
+  <img src="media/put-away.jpg" alt="A list of files and where each would go" loading="lazy">
+  </section>
+  <section>
+    <h2>Let your own AI in</h2>
+    <p>Any agent that speaks the Model Context Protocol can use it, after your yes. Removing, installing and restarting ask every time.</p>
+  </section>
+  <section>
+    <h2>Finish something.<br>A flower grows.</h2>
+    <p>Every day is a blade of grass and everything you finish is a flower. It stays on your PC, and you can switch it off or empty it.</p>
+  <img src="media/year.jpg" alt="A year drawn as a meadow with flowers" loading="lazy">
+  </section>
+  <section class="sheet paper-sheet">
+    <h2>It is a beta</h2>
+    <p>It was made on one PC and parts of it assume that. It is not code signed yet. The ask box can still make a small change without asking first. The <a href="https://github.com/duskgrass/duskgrass#readme">README</a> lists the known faults, and says what has been tested and what has only been built.</p>
+  </section>
+</div>
+</main>
+<script src="try/app/grass.js"></script>
+<script>
+'use strict';
+(() => {
+const $ = s => document.querySelector(s), desk = $('#desk'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const F = window.field || Object.fromEntries(['dim','night','season','show','flowers','gust','star','settle','set','quiet'].map(k => [k, () => {}]));
+if (!window.field) document.body.style.background = '#2a0a10';   // no graphics for the grass: the colour of it
+let k = 1;
+const first = $('#opening');
+const fit = () => { k = Math.min(first.clientWidth / 390, first.clientHeight / 780); desk.style.transform = `translate(-50%,-50%) scale(${k})`; plant(); };
+/* one flower for each job crossed off, standing in the field below the list */
+const grown = [], SPOT = [[70, 148, -.18], [146, 104, .1], [240, 156, -.06], [318, 118, .2], [192, 80, -.2]];
+function plant() {
+  stir(); rest();
+  const ox = (first.clientWidth - 390 * k) / 2, oy = (first.clientHeight - 780 * k) / 2;
+  if (!window.field) { desk.querySelectorAll('.plain').forEach(e => e.remove()); grown.forEach((id, i) => desk.insertAdjacentHTML('beforeend', `<div class="plain" aria-hidden="true" style="position:absolute;left:${SPOT[i % 5][0] - 22}px;top:${770 - SPOT[i % 5][1]}px;font:52px/1 serif;color:#e67361">✿</div>`)); }
+  F.flowers(grown.map((id, i) => { const [x, h, lean] = SPOT[i % SPOT.length]; return { id, x: ox + x * k, y: oy + 790 * k, h: h * k, lean, w: 2.6 * k, size: 54 * k, seed: (i * .37 + .13) % 1 }; }));
+}
+const rest = () => { if (still.matches) setTimeout(() => window.livelyWallpaperPlaybackChanged?.('{"IsPaused":true}'), 250); };
+const stir = () => { if (still.matches) window.livelyWallpaperPlaybackChanged?.('{"IsPaused":false}'); };
+F.season(1.1, 1.35); F.dim(1); F.show(0, true); F.night(.25, false);
+const jobs = [...document.querySelectorAll('.job')], ink = $('#scrap svg'), NS = 'http://www.w3.org/2000/svg';
+const stroke = () => { const p = document.createElementNS(NS, 'path'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#c9211f'); p.setAttribute('stroke-width', '9'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('opacity', '.92'); ink.append(p); return p; };
+const d = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+const local = e => { const r = $('#scrap').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = -1.6 * Math.PI / 180, x = (e.clientX - cx) / k, y = (e.clientY - cy) / k; return [165 + x * Math.cos(a) - y * Math.sin(a), 146 + x * Math.sin(a) + y * Math.cos(a)]; };
+const widthOf = j => { const r = document.createRange(); r.selectNodeContents(j); return r.getBoundingClientRect().width / k; };
+const jobAt = y => jobs.find(j => !j.classList.contains('done') && y >= j.offsetTop && y < j.offsetTop + j.offsetHeight);
+const drawn = j => { const x = parseFloat(getComputedStyle(j).paddingLeft), y = j.offsetTop + 31, w = widthOf(j); return Array.from({ length: 14 }, (_, i) => [x - 9 + (w + 20) * i / 13, y + Math.sin(i * 1.7 + y) * 3 - i * .5]); };
+function cross(j, line) {
+  if (j.classList.contains('done')) return;
+  j.classList.add('done'); j.setAttribute('aria-label', j.textContent + ', done'); line.dataset.job = '1';
+  grown.push('job' + jobs.indexOf(j)); plant(); F.gust(); $('#said').textContent = j.textContent + ' done. A flower grew.';
+  $('#hint').textContent = grown.length < jobs.length ? (grown.length === 1 ? 'look down. keep going.' : 'go on…') : 'that’s the lot.';
+  if (grown.length === jobs.length) setTimeout(print, still.matches ? 0 : 1600);
+}
+let cur = null, dragged = false;
+$('#scrap').addEventListener('pointerdown', e => { const p = local(e); cur = { pts: [p], job: jobAt(p[1]), line: stroke() }; dragged = false; $('#scrap').setPointerCapture(e.pointerId); });
+$('#scrap').addEventListener('pointermove', e => { if (!cur) return; const p = local(e); cur.pts.push(p); cur.job ||= jobAt(p[1]); cur.line.setAttribute('d', d(cur.pts)); });
+const release = () => { if (!cur) return; setTimeout(() => dragged = false, 80); const xs = cur.pts.map(p => p[0]), span = Math.max(...xs) - Math.min(...xs), j = cur.job; dragged = span > 8;
+  if (j && span > 60) cross(j, cur.line); else if (j && span <= 8) { cur.line.setAttribute('d', d(drawn(j))); cross(j, cur.line); } else cur.line.remove(); cur = null; };
+$('#scrap').addEventListener('pointerup', release); $('#scrap').addEventListener('pointercancel', () => { cur?.line.remove(); cur = null; });
+/* a keyboard, or a screen reader, crosses off with a press */
+for (const j of jobs) j.addEventListener('click', () => { if (dragged || j.classList.contains('done')) return; const l = stroke(); l.setAttribute('d', d(drawn(j))); cross(j, l); });
+function print() {
+  const till = $('#till');
+  till.innerHTML = `<h2>DUSKGRASS</h2><div class="big" style="font-size:21px">TODAY · THIS PC</div><hr>${jobs.map(j => `<div class="r"><span>1 ${j.textContent}</span><span>✿</span></div>`).join('')}<hr>
+   <div class="r" style="font-size:32px"><span>TOTAL</span><span>${jobs.length} FLOWERS</span></div><hr><div class="big" style="font-size:22px">CHANGE DUE</div><div class="big">THE EVENING</div><hr>
+   <div>Duskgrass grows on top of Windows. Finish something and a flower stands in the grass. It stays on your PC.</div><a href="try/">TRY THE REAL SCREEN</a><a href="https://github.com/duskgrass/duskgrass/releases">GET THE BETA</a><button type="button">NEW LIST</button>`;
+  till.style.top = '8px'; till.classList.add('out'); $('#flyer').inert = $('#scrap').inert = true; till.tabIndex = -1; setTimeout(() => till.focus({ preventScroll: true }), 120); till.querySelector('button').onclick = again;
+  $('#found').style.opacity = 1; stir(); F.night(1, true); rest(); setTimeout(() => F.star(), 1800);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#till').classList.contains('out')) again(); });
+function again() { $('#flyer').inert = $('#scrap').inert = false; $('#till').classList.remove('out'); $('#found').style.opacity = 0; ink.replaceChildren(); jobs.forEach(j => { j.classList.remove('done'); j.removeAttribute('aria-label'); }); grown.length = 0; plant(); F.night(.25, false); $('#hint').textContent = 'drag your finger through one →'; jobs[0].focus({ preventScroll: true }); }
+/* the loose thread: pull it and it sews a moth */
+const th = $('#thread'), path = th.querySelector('path'), bead = th.querySelector('circle'), moth = th.querySelector('.moth'); let pull = 0, from = null, sewn = false;
+const hang = () => { const y = 96 + pull; path.setAttribute('d', `M14 0C40 ${y * .3} -2 ${y * .62} 24 ${y}`); bead.setAttribute('cx', 24); bead.setAttribute('cy', y); };
+const wing = (a, l, c) => [-.34, -.17, 0, .17, .34].map(q => `<path transform="rotate(${a})" d="M0 0Q${l * .55} ${q * l * 1.5} ${l} ${q * l * .25}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+function sew() {
+  if (sewn) return; sewn = true; const parts = [wing(-160, 34, '#f1e6cf'), wing(-20, 34, '#f1e6cf'), wing(152, 22, '#e58a78'), wing(28, 22, '#e58a78'), '<path d="M0-9V13" stroke="#f1e6cf" stroke-width="5" stroke-linecap="round"/>'];
+  moth.setAttribute('transform', 'translate(8 190)'); parts.forEach((p, i) => setTimeout(() => moth.insertAdjacentHTML('beforeend', p), still.matches ? 0 : i * 260));
+  setTimeout(() => { moth.replaceChildren(); sewn = false; }, 9000);
+}
+th.addEventListener('pointerdown', e => { from = e.clientY - pull * k; th.setPointerCapture(e.pointerId); });
+th.addEventListener('pointermove', e => { if (from === null) return; pull = Math.max(0, Math.min(70, (e.clientY - from) / k)); hang(); if (pull > 55) sew(); });
+const letGo = () => { from = null; pull = 0; hang(); }; th.addEventListener('pointerup', letGo); th.addEventListener('pointercancel', letGo); hang();
+addEventListener('resize', fit); fit(); document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

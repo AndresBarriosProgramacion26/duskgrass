@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Duskgrass in your browser</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="description" content="Duskgrass's own screen, running in your browser with made-up data. Nothing to install.">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root{color-scheme:dark}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;font-size:15px;line-height:1.45}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px;border-bottom:2px dashed rgba(244,236,239,.25)}
+header .name{font:24px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#f4ecef;text-decoration:none}
+h1{font:inherit;margin:0}
+.tries{display:flex;align-items:center;gap:8px;overflow-x:auto;max-width:100%;padding:4px 2px}
+.tries button{font:20px/1.2 "Gochi Hand",cursive;color:#171314;background:#f4f2ea;border:0;padding:7px 12px 6px;cursor:pointer;white-space:nowrap}
+header a{color:#f0a9a0;margin-left:auto}
+.tries button:focus-visible,header a:focus-visible{outline:3px dashed #f4ecef;outline-offset:1px}
+iframe{flex:1;width:100%;min-height:0;border:0}
+</style>
+<header>
+  <a class="name" href="../" aria-label="Duskgrass, back to the start">DUSKGRASS</a>
+  <h1><strong>Demo.</strong> Made-up data, in your browser. Nothing on your computer is read or changed.</h1>
+  <div class="tries" role="group" aria-label="Things to try">
+    <button>put my downloads away</button><button>what’s waiting on me</button><button>show my year</button><button>remind me to call the supplier</button>
+    <button id="music" aria-pressed="false">Play music</button>
+  </div>
+</header>
+<iframe title="Duskgrass, running with made-up data" src="app/index.html"></iframe>
+<noscript><p>The demo needs JavaScript. <a href="../">Read about Duskgrass instead.</a></p></noscript>
+<script src="try.js"></script>
+</html>

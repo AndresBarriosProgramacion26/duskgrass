@@ -1,0 +1,30 @@
+/* what waits: each line with its two answers at the end */
+.wait{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px}
+.wait>:first-child{flex:1;min-width:0;overflow-wrap:anywhere;letter-spacing:inherit}.wait button.words{padding:0}.wait button.words:hover small{color:var(--text)}
+.does{display:flex;gap:4px;margin-right:-12px}.soft{padding:10px 12px;border-radius:9px;font-size:17px;letter-spacing:0;color:var(--soft);transition:color .2s,background .2s}.soft:hover{color:var(--bright);background:rgba(227,215,219,.10)}
+.wait .choices{flex-basis:100%;margin-top:14px}.wait .buttons{flex-basis:100%;margin-top:16px}.wait.gone{position:static;width:100%;color:var(--soft)}
+/* the lists here reach down to the grass, as in the other pages */
+#open:has(.hint) .right.cardlist{bottom:300px}
+#open .hint{position:absolute;left:84px;bottom:262px;font-size:17px;color:var(--soft)}
+#today .whole{margin-right:28px}
+/* given to Claude: the list, and one job with what it made beside it */
+#open .joblist{position:absolute;left:84px;right:84px;top:248px;bottom:330px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent;padding-right:14px;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:80px}#open .joblist.short{bottom:450px}
+#open .jobtext{bottom:306px;width:1080px;top:248px}.jobtext .mine{color:var(--soft);font-size:17px;border-left:2px solid var(--red);padding-left:16px;margin:4px 0 20px;white-space:pre-line}.jobtext :not(.mine)+.mine{margin-top:34px}.jobtext .why{color:var(--need)}
+.jobtext .working{color:var(--soft);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.jobtext .working{animation:none}}
+#open .jobside{position:absolute;left:1260px;right:84px;top:248px;bottom:306px;overflow-y:auto;scrollbar-width:none}.jobside .buttons{flex-wrap:wrap}.jobside .row{font-size:17px;overflow-wrap:anywhere}
+#open .given{position:absolute;left:84px;right:84px;top:660px}.chip{height:40px;padding:0 16px;margin:8px 8px 0 0;border-radius:9px;font-size:15px;background:rgba(227,215,219,.10)}.chip:hover{background:rgba(227,215,219,.18);text-decoration:line-through}
+.askarea:disabled{opacity:.6}
+.brief .sheet{overflow-x:auto;margin:10px 0 22px;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent}.brief table{border-collapse:collapse;font-size:17px;line-height:1.4}.brief th,.brief td{padding:9px 36px 9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}.brief th{color:var(--bright);font-weight:500}.brief .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.brief .link{font:inherit;color:var(--bright);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px}.brief .link:hover{text-decoration-thickness:2px}
+/* several things from one sentence, in the reply */
+.chain{display:grid;gap:10px}.chain>div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;transition:color .2s}.chain small{color:var(--soft);font-size:15px;text-align:right;flex:none;max-width:60%}
+.chain .waits,.chain .left{color:var(--soft)}.chain .going span{animation:breathe 1.8s ease-in-out infinite}.chain .failed small{color:var(--need)}.chain+.btn{margin-top:16px}@media (prefers-reduced-motion:reduce){.chain .going span{animation:none}}
+/* files by name */
+.files.found{left:84px;top:262px;bottom:330px}.found .file{grid-template-columns:0 1fr 340px 130px}.found .where{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:24px}
+.found.inside .file{height:auto;row-gap:2px}.found .line{grid-column:2/-1;padding:0 24px 13px 33px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.inside .file .open{padding-bottom:4px}.found .line b{color:var(--text);font-weight:500}
+#open .foundmore{position:absolute;left:84px;bottom:250px;margin:0}
+/* crossed off by hand */
+.wait>.words{user-select:none;touch-action:pan-y}
+.struck{position:relative}.struck::after{content:"";position:absolute;left:-6px;right:-10px;top:50%;height:14px;margin-top:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10C30 7 52 9 84 6S150 8 198 3' fill='none' stroke='%23c9211f' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.struck.now::after{animation:strike .35s ease-out}@keyframes strike{from{clip-path:inset(0 100% 0 0)}}
+@media (prefers-reduced-motion:reduce){.struck.now::after{animation:none}}

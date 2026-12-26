@@ -1,0 +1,8 @@
+/* Windows' text size, from access.js. What scrolls or floats is drawn larger and wraps again; the first screen, which is set
+   out to the pixel, is left as it is (Windows' Magnifier covers it). */
+.files>*,.setlist>*,.cardlist>*,.brief>*,#results>*,#launch>*,.pageof,.lookin>pre,#say,#reply{zoom:var(--larger,1)}
+.askcard{zoom:var(--larger,1);max-height:calc((100vh - 80px)/var(--larger,1));max-width:calc((100vw - 48px)/var(--larger,1))}
+#launch.start{width:calc(720px*var(--larger,1));max-width:calc(100% - 48px)}#launch.machine{width:calc(340px*var(--larger,1))}#launch.calendar{width:calc(380px*var(--larger,1))}
+#launch.seeing{width:calc(440px*var(--larger,1))}#launch.seeing .item{white-space:normal}#launch.seeing .item small{display:block;margin:2px 0 0}
+/* what needs the person is marked by a shape as well as a colour, for eyes that do not tell the colours apart */
+.row small.need:before,.area p.need:before,.runlist .open small.need:before{content:"●";font-size:.6em;margin-right:.6em;vertical-align:.2em}

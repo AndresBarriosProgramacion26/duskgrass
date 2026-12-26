@@ -1,0 +1,39 @@
+# A tag like v0.5.0 builds the download from that commit, records that GitHub built it, and leaves a draft release.
+# Nothing is public until a person has worked through docs/RELEASING.md and published the draft.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04 # pinned: another compiler gives another file
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: go.mod }
+      - name: Tests, Windows vet, known holes
+        run: |
+          go test ./...
+          GOOS=windows go build ./... && GOOS=windows go vet -unsafeptr=false ./... && GOOS=windows go vet -unsafeptr=false -tags faults .
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          GOOS=windows "$(go env GOPATH)/bin/govulncheck" ./...
+      - name: Compiler for the speech engine
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+      - name: Build
+        run: sh release/build.sh . "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY"
+      - uses: actions/attest@v4
+        with:
+          subject-path: ${{ github.workspace }}/../Duskgrass-Setup.exe
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ../Duskgrass-Setup.exe ../SHA256SUMS.txt ../LICENSE.txt ../THIRD-PARTY-NOTICES.md \
+            --draft --prerelease --verify-tag --title "Duskgrass $GITHUB_REF_NAME" --generate-notes

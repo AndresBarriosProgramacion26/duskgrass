@@ -1,0 +1,13 @@
+name: A task or idea
+description: Something Duskgrass should do or do better
+body:
+  - type: textarea
+    attributes: { label: What should happen }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How somebody can tell it is done, description: A test or a step anyone can try }
+  - type: textarea
+    attributes:
+      label: The report from Duskgrass
+      description: 'If Duskgrass made one, starting "Duskgrass: Idea", paste it here. Read it first, because everything here is public.'
+      render: text

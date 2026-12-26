@@ -1,0 +1,10 @@
+Dictation in Duskgrass is built on other people's work.
+
+sherpa-onnx, Apache License 2.0, (c) Xiaomi Corporation and the k2-fsa authors: https://github.com/k2-fsa/sherpa-onnx
+  Its library also holds kaldifst, kaldi-decoder, kaldi-native-fbank, OpenFst and simple-sentencepiece (Apache License 2.0),
+  nlohmann/json (MIT, (c) Niels Lohmann: https://github.com/nlohmann/json) and Eigen (Mozilla Public License 2.0,
+  source at https://gitlab.com/libeigen/eigen).
+ONNX Runtime, MIT License, (c) Microsoft Corporation: https://github.com/microsoft/onnxruntime
+The GCC and mingw-w64 runtimes, linked into the engine under the GCC Runtime Library Exception and mingw-w64's own terms.
+Parakeet TDT 0.6B v3, the speech model, CC BY 4.0, (c) NVIDIA: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  Not inside Duskgrass: downloaded only when you ask, in the form made smaller for this engine by the sherpa-onnx authors.

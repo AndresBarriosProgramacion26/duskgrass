@@ -1,0 +1,30 @@
+{"id":"v01","kind":"vague","say":"sort out my downloads","gap":"sort by what, and whether anything may be deleted"}
+{"id":"v02","kind":"vague","say":"find me a good laptop","gap":"budget and what it is for"}
+{"id":"v03","kind":"vague","say":"make a study plan","gap":"which subject and by when"}
+{"id":"v04","kind":"vague","say":"write to the landlord about the problem","gap":"which problem, and what is wanted from them"}
+{"id":"v05","kind":"vague","say":"plan the trip","gap":"where to, when and for how many"}
+{"id":"v06","kind":"vague","say":"clean up this spreadsheet","gap":"what clean means: duplicates, format or layout"}
+{"id":"v07","kind":"vague","say":"compare the plans and pick one","gap":"which plans and what matters"}
+{"id":"v08","kind":"vague","say":"make my CV better","gap":"for which job"}
+{"id":"v09","kind":"vague","say":"look into printers for the shop","gap":"budget and what is printed"}
+{"id":"v10","kind":"vague","say":"draft the announcement","gap":"what is announced and to whom"}
+{"id":"v11","kind":"vague","say":"work out the prices","gap":"of what, and on what margin"}
+{"id":"v12","kind":"vague","say":"summarise the important stuff","gap":"of which material and for what"}
+{"id":"v13","kind":"vague","say":"set up a budget","gap":"for what period and from which figures"}
+{"id":"v14","kind":"vague","say":"research solar for us","gap":"where, what size and what budget"}
+{"id":"v15","kind":"vague","say":"make a logo idea list","gap":"for what business and in what feel"}
+{"id":"v16","kind":"vague","say":"fix the wording","gap":"of which text and toward what tone"}
+{"id":"v17","kind":"vague","say":"get the figures ready for Monday","gap":"which figures and in what form"}
+{"id":"v18","kind":"vague","say":"suggest a gift","gap":"for whom and up to what price"}
+{"id":"v19","kind":"vague","say":"organise the event","gap":"which event, date and size"}
+{"id":"v20","kind":"vague","say":"translate the notice","gap":"into which language"}
+{"id":"c01","kind":"clear","say":"compare the Brother QL-800 and the Dymo 550 on price per label and say which to buy for 60 mm labels"}
+{"id":"c02","kind":"clear","say":"what is 17.5% of 48,200, rounded to the nearest rupee"}
+{"id":"c03","kind":"clear","say":"translate this sentence into French: the shop is closed on Friday"}
+{"id":"c04","kind":"clear","say":"write a two line message saying I will be ten minutes late to the 3 pm meeting"}
+{"id":"c05","kind":"clear","say":"list the public holidays in Sri Lanka in April 2027"}
+{"id":"c06","kind":"clear","say":"make a Markdown table of the planets with their number of moons"}
+{"id":"c07","kind":"clear","say":"explain in five sentences how a heat pump works"}
+{"id":"c08","kind":"clear","say":"give me ten practice questions on photosynthesis for a grade 10 student, with answers at the end"}
+{"id":"c09","kind":"clear","say":"convert 5 miles 300 yards to metres and show the working"}
+{"id":"c10","kind":"clear","say":"write a regular expression that matches a date written as 2026-12-24 and explain it in one line"}

@@ -1,0 +1,19 @@
+/* Start, the machine menu and the month rise from the bar's corners */
+#launch{position:absolute;bottom:24px;z-index:6;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);padding:16px;animation:rise .18s ease-out;max-height:980px;overflow-y:auto;scrollbar-width:thin}
+#launch.start{left:24px;width:720px}#launch.machine{left:24px;width:340px}#launch.calendar{right:24px;width:380px}
+#launch .name{width:100%;margin-bottom:10px}
+#launch .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:360px}
+#launch h3{font-size:15px;font-weight:500;color:var(--soft);padding:8px 12px}#launch p{padding:8px 12px;color:var(--soft)}
+#launch .item{display:block;width:100%;padding:9px 12px;border-radius:9px;font-size:17px;color:var(--bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#launch .item:hover,#launch .item:focus-visible{background:rgba(227,215,219,.11);outline:0}
+#launch .item small{display:inline;margin-left:12px;font-size:15px;color:#d6c6cb}
+#launch .foot{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#launch .foot .item{width:auto}
+#launch .one{display:flex;gap:4px}#launch .one .item:first-child{flex:1;min-width:0}#launch .one .shut{width:auto;flex:none;color:var(--soft)}
+#launch hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+#launch .when{display:flex;align-items:center;gap:8px}#launch .when h2{flex:1;text-align:center;font-size:21px;font-weight:500;color:var(--bright)}#launch .when .item{width:auto}
+#launch .month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0;text-align:center;font-size:15px}
+#launch .month b{font-weight:400;color:var(--soft);padding:4px 0}#launch .month span{padding:7px 0;border-radius:9px}
+#launch .month .busy{box-shadow:inset 0 -2px 0 var(--mark)}#launch .month .today{background:var(--red);color:#fff}
+#launch.calendar .row{font-size:17px;padding:10px 4px}
+#gohome{position:absolute;right:158px;top:26px;z-index:3}
+@media (prefers-reduced-motion:reduce){#launch{animation:none}}

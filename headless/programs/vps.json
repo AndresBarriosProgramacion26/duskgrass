@@ -1,0 +1,18 @@
+{
+  "id": "vps",
+  "name": "The server's drive",
+  "about": "The files on your server, as a drive on this PC",
+  "talk": "none",
+  "start": { "entry": "VPS Drive.lnk", "drive": "VPS", "keep": true },
+  "touches": { "net": ["internet"], "run": ["VPS Drive.lnk"], "uses": ["drive"] },
+  "abilities": [
+    {
+      "id": "connect",
+      "says": "connect the drive with the files of the owner's server (VPS), when it is not there",
+      "level": "runs",
+      "label": "Connect",
+      "starts": true,
+      "done": "The server's drive is connected"
+    }
+  ]
+}

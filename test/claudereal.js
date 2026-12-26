@@ -1,0 +1,29 @@
+// What is given to Claude, through a test copy's own address: no window, no key press, nothing sent and none of the person's plan used, because a stand-in plays Claude.
+// Make the stand-in with: go test -c -o claude-stand-in.exe ./handoff. Without it only the refusals are tried. node test/claudereal.js [Duskgrass-try.exe] [claude-stand-in.exe]
+const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
+const dir = path.join(__dirname, '..'), me = fs.mkdtempSync(path.join(os.tmpdir(), 'field-claude-')), file = path.join(me, 'address'), sleep = ms => new Promise(r => setTimeout(r, ms)), exe = path.resolve(dir, process.argv[2] || 'Duskgrass.exe'), stand = path.resolve(dir, process.argv[3] || 'claude-stand-in.exe'), has = fs.existsSync(stand);
+const wine = process.platform !== 'win32', win = p => wine ? 'Z:' + p.replaceAll('/', '\\') : p; if (has) fs.writeFileSync(path.join(me, 'claude.json'), JSON.stringify({ program: win(stand) }));
+const f = spawn(wine ? process.env.WINE || 'wine' : exe, [...(wine ? [exe] : []), '--apart', '--serve=' + win(file)], { stdio: 'ignore', env: { ...process.env, FIELD_ME: win(me), MADE_UP: 'works' } });
+let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'WRONG ') + name, ok ? '' : more); };
+(async () => {
+  for (let i = 0; i < 400 && !fs.existsSync(file); i++) await sleep(100);
+  await sleep(300); const url = new URL(fs.readFileSync(file, 'utf8')), headers = { Cookie: 'k=' + url.searchParams.get('k'), 'X-Field': '1', 'Content-Type': 'application/json' }, got = {}, pages = [];
+  let text = ''; const seen = await fetch(url.origin + '/events', { headers });
+  (async () => { for await (const c of seen.body) { text += Buffer.from(c); let e; while ((e = text.indexOf('\n\n')) >= 0) { const k = /^event: (\w+)\ndata: (.*)$/s.exec(text.slice(0, e)); text = text.slice(e + 2); if (k) { got[k[1]] = JSON.parse(k[2]); if (k[1] === 'page') pages.push(got.page); } } } })().catch(() => {});
+  const post = async (p, b) => { const r = await fetch(`${url.origin}/${p}`, { method: 'POST', headers, body: JSON.stringify(b) }), t = (await r.text()).trim(); try { return { ok: r.ok, ...JSON.parse(t) }; } catch { return { ok: r.ok, text: t }; } }, act = b => post('claude/do', b);
+  const all = async () => { const r = await fetch(url.origin + '/claude', { headers }); return r.ok ? r.json() : { error: await r.text() }; }, ended = async id => { for (let i = 0; i < 100; i++) { const j = (await all()).list.find(j => j.id === id); if (j && j.state !== 'going') return j; await sleep(100); } return {}; };
+  const yes = async words => { for (let i = 0; i < 50; i++) { const a = [].concat(got.asks || []).find(a => words.test(a.title)); if (a) { await sleep(500); return post('answer', { id: a.id, yes: true }); } await sleep(100); } return { ok: false, text: JSON.stringify(got.asks) }; };
+  const first = await all(); if (first.error) { console.log('Details are hidden in the settings, so nothing was tried'); bad++; return; } check('it knows whether Claude is there', first.ready === has || !has, JSON.stringify(first));
+  fs.mkdirSync(path.join(me, 'Private')); fs.writeFileSync(path.join(me, 'Private', 'secret.txt'), 'x'); fs.writeFileSync(path.join(me, 'prices.csv'), 'a,1'); let r;
+  if (first.ready) { r = await act({ what: 'start', text: 'read this', files: [win(path.join(me, 'Private', 'secret.txt'))] }); check('a file in a private folder stays here', !r.ok && /private folder/.test(r.text), JSON.stringify(r)); check('and nothing is asked', !(got.asks || []).length); }
+  check('nothing empty is given', !(await act({ what: 'start', text: '  ' })).ok); if (!has) return;
+  r = await act({ what: 'start', text: 'Make a plan' }); let j = await ended(r.id); check('a job is done', j.state === 'done' && j.turns?.[0].answer === 'The answer.' && j.made?.join() === 'Plan.md', JSON.stringify([r, j]));
+  await sleep(1500); check('it waits on the first view', got.state?.day?.needs?.[0]?.title === 'Make a plan' && got.state.day.needs[0].area === 'claude', JSON.stringify(got.state?.day?.needs?.[0]));
+  await act({ what: 'see', id: r.id }); await sleep(1500); check('until it is looked at', !got.state?.day?.needs?.some(n => n.title === 'Make a plan'));
+  check('a follow-up', (await act({ what: 'more', id: r.id, text: 'shorter' })).ok && (await ended(r.id)).turns.length === 2);
+  check('an address that is not in the answer is refused', !(await act({ what: 'link', id: r.id, text: 'https://example.com' })).ok); check('a file it did not make too', !(await act({ what: 'open', id: r.id, text: '../job.json' })).ok);
+  const s = await act({ what: 'start', text: 'Tidy the prices', files: [win(path.join(me, 'prices.csv'))] }); check('a file waits for a yes', s.ok && s.asked && (await all()).list.length === 1, JSON.stringify(s));
+  const y = await yes(/Send this file to Claude/); await sleep(400); const id = pages.find(p => /^job /.test(p))?.slice(4), k = id ? await ended(id) : {}; check('and goes after it', y.ok && k.state === 'done' && k.given.join() === 'prices.csv', JSON.stringify([y, k]));
+  if (wine) { const w = await act({ what: 'keep', id: r.id }); check('what it made is kept', w.ok && /^Plan.*\.md$/.test(w.name) && /Downloads$/.test(w.dir), JSON.stringify(w)); }
+  const d = await act({ what: 'remove', id: r.id }); check('removing asks first', d.asked && (await all()).list.length === 2); await yes(/^Remove/); await sleep(500); check('and then removes it', (await all()).list.length === 1);
+})().catch(e => { bad++; console.log('FAILED', String(e)); }).finally(() => { f.kill(); setTimeout(() => { fs.rmSync(me, { recursive: true, force: true }); console.log('GIVEN TO CLAUDE PASSED: ' + (bad ? 'False' : 'True')); process.exit(bad ? 1 : 0); }, 800); });

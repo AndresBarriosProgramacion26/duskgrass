@@ -1,0 +1,7 @@
+{
+  "knowledge": "Not*",
+  "areas": [
+    { "id": "shop", "name": "Shop", "words": ["store", "orders"], "notes": ["shop", "decisions", "people", "../me"], "dayAreas": ["business"], "folders": [], "links": [], "mode": "Work" },
+    { "id": "study", "name": "Study", "words": ["course", "exam"], "notes": [], "dayAreas": ["personal"], "folders": [], "links": [], "mode": "Learn" }
+  ]
+}

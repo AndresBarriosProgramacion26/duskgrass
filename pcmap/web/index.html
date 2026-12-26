@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC map</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0406;--panel:#14080b;--rise:rgba(227,215,219,.10);--over:rgba(227,215,219,.07);--line:rgba(227,215,219,.13);--ink:#e3d7db;--bright:#f8f2f4;--soft:#c0aeb4;--accent:#d6605a;--warm:#ffe0d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+::selection{background:rgba(168,31,36,.65);color:#fff}
+html,body{margin:0;height:100%;overflow:hidden;background:none;color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;cursor:default;user-select:none}
+#app{position:fixed;inset:0;display:grid;grid-template:72px minmax(0,1fr)/minmax(0,1fr) 392px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:0 176px 0 32px}
+h1{font:300 30px/1 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif;letter-spacing:-.02em;color:var(--bright);margin:0;white-space:nowrap}
+#find{position:relative;width:min(300px,22vw)}
+input{width:100%;height:40px;padding:0 14px;border:0;border-radius:9px;background:var(--rise);color:var(--bright);font:inherit;caret-color:var(--accent);cursor:text;user-select:text;transition:background .2s,box-shadow .2s}
+input::placeholder{color:var(--soft)}input:hover,input:focus{background:rgba(227,215,219,.15)}input:focus{outline:0;box-shadow:inset 0 0 0 1px rgba(255,224,214,.28)}
+button{font:inherit;color:inherit;padding:0;background:none;border:0;text-align:left;cursor:default;transition:color .2s,background .2s}
+:focus-visible{outline:2px solid rgba(255,224,214,.75);outline-offset:1px}
+#hits{position:absolute;z-index:5;top:48px;left:0;width:400px;padding:8px;background:var(--panel);border-radius:12px;animation:in .2s ease-out}
+#hits button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:9px 12px;border-radius:7px;color:var(--bright)}
+#hits button:hover{background:var(--over)}#hits button.on{background:rgba(168,31,36,.34)}
+#hits span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hits span:last-child{color:var(--soft);font-size:15px;white-space:nowrap}
+#hits p{margin:9px 12px;color:var(--soft)}
+nav{display:flex;gap:2px;min-width:0}
+nav button,.tool{height:36px;padding:0 13px;border-radius:9px;color:var(--soft);white-space:nowrap}
+nav button:hover,.tool:hover{color:var(--bright);background:var(--over)}
+nav button[aria-pressed=true],.tool[aria-pressed=true]{color:var(--bright);background:rgba(227,215,219,.12)}
+.gap{flex:1}
+#stage{position:relative;min-width:0;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#d{pointer-events:none}canvas.over{cursor:default}canvas.drag{cursor:grabbing}
+#legend{position:absolute;left:32px;bottom:22px;display:flex;gap:26px;color:var(--soft);font-size:15px;pointer-events:none}
+#legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:9px}
+#legend i.dot{width:10px;height:10px;border:1.5px solid var(--accent);border-radius:50%}
+#legend i.warm{border-color:var(--warm)}
+#off{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:var(--soft);text-align:center;font-size:17px}
+aside{overflow:auto;padding:8px 32px 36px 24px;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent}
+aside h2{font:350 26px/1.2 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif;letter-spacing:-.02em;color:var(--bright);margin:0;overflow-wrap:anywhere}
+aside .sub{color:var(--soft);margin:4px 0 20px}
+aside h3{font-size:15px;font-weight:400;color:var(--soft);margin:28px 0 6px}
+aside p{text-wrap:pretty}
+.top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.x{width:32px;height:32px;margin-top:-2px;border-radius:9px;color:var(--soft);font-size:22px;line-height:1;text-align:center;flex:none}
+.x:hover{background:rgba(227,215,219,.12);color:var(--bright)}
+dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 14px;margin:0;font-size:15px;user-select:text}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.now{margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.meter{margin-bottom:22px}
+.meter div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.meter button,.meter div:first-child span{color:var(--bright)}.meter button:hover{color:var(--accent)}
+.meter b{font-size:22px;font-weight:400;letter-spacing:-.01em;color:var(--bright);font-variant-numeric:tabular-nums}
+.meter small{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.meter svg{display:block;width:100%;height:36px;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:14px;width:calc(100% + 20px);margin:0 -10px;padding:6px 10px;border-radius:7px}
+button.row:hover{background:var(--over);color:var(--bright)}
+.row span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span:last-child{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.act{display:inline-block;margin:18px 8px 0 0;height:42px;padding:0 18px;border-radius:9px;color:var(--bright);background:rgba(227,215,219,.13)}
+.act:hover{background:rgba(227,215,219,.21)}
+.note{color:var(--soft);font-size:15px}
+#list{position:absolute;inset:0 0 0 20px;border-radius:12px 12px 0 0;background:var(--bg);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(227,215,219,.25) transparent;animation:in .3s ease-out}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--bg);padding:0;text-align:left;font-weight:400;font-size:15px;box-shadow:inset 0 -1px var(--line)}
+th button{padding:11px 14px;width:100%;color:var(--soft)}th button:hover,th[aria-sort] button{color:var(--bright)}
+td{padding:9px 14px;border-bottom:1px solid rgba(227,215,219,.07);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+td:first-child{color:var(--bright)}
+.n{text-align:right}.n button{text-align:right}
+tbody tr:hover{background:var(--over)}tbody tr.on{background:rgba(168,31,36,.34)}
+@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1560px){h1{display:none}#app{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:1330px){#app{grid-template-columns:minmax(0,1fr) 300px}header{gap:10px;padding-right:130px}nav button,.tool{padding:0 8px;font-size:15px}#legend{display:none}}
+@media(max-width:880px){#app{grid-template:auto minmax(0,1fr) 42%/minmax(0,1fr)}header{flex-wrap:wrap;padding:9px 12px;gap:8px}#find{width:100%}nav{overflow-x:auto;max-width:100%}.gap{display:none}}
+/* the table lies on a plain sheet, with the map put away behind it */
+#stage:has(#list:not([hidden]))>:not(#list){visibility:hidden}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>PC map</h1>
+  <div id="find"><input id="q" type="text" placeholder="Find anything on this PC" aria-label="Find anything on this PC" autocomplete="off" spellcheck="false"><div id="hits" hidden></div></div>
+  <nav id="layers" aria-label="Layers"></nav>
+  <span class="gap"></span>
+  <button class="tool" id="flow" aria-pressed="true" title="Moving dots along active links (F)">Motion</button>
+  <button class="tool" id="table" aria-pressed="false" title="Everything as a sortable table (L)">List</button>
+</header>
+<div id="stage">
+  <canvas id="c" tabindex="0" role="img" aria-label="Map of this PC. The List button shows the same things as a table."></canvas>
+  <canvas id="d" aria-hidden="true"></canvas>
+  <div id="legend"><span><i class="dot"></i>Bigger means more memory or space</span><span><i></i>In use now</span><span><i class="warm"></i>Working hard</span></div>
+  <div id="list" hidden></div>
+  <div id="off">Reading this PC…</div>
+</div>
+<aside id="side" aria-label="Details"></aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

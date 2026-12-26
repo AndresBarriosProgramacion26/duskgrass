@@ -1,0 +1,40 @@
+y|what's the difference between a heat pump and an air conditioner, side by side
+y|weigh up buying a laptop against building a desktop
+y|put these scores next to each other in a graph: Maths 72, Science 81, English 65
+y|plot my weight: Monday 71, Wednesday 70.4, Friday 70
+y|what do I need to take for a beach day
+y|walk me through resetting a router
+y|recipe steps for plain hoppers
+y|rundown of the key numbers about the Moon
+y|quiz me on what kind of holiday I want
+y|help me budget for a birthday party, ask me the details
+y|suggest a few dinner ideas I can tap on
+y|let me choose between some workout plans
+y|give me a volume slider
+y|a dial for how bright the screen is, please
+y|show me how much room is left on my drives as bars
+y|a little graph of my RAM use
+y|put shortcut buttons for Zen and the terminal in front of me
+y|lay out a weekly study timetable
+y|top five sorting algorithms and how fast each one is, in a table
+y|outline the pros and cons of working from home
+n|turn it down a notch
+n|set brightness to sixty percent
+n|volume 25
+n|silence the speakers
+n|fire up the browser
+n|launch counter strike
+n|switch me over to business
+n|anything due today
+n|show my server page
+n|how is my privacy looking
+n|where did I save the invoice
+n|find the holiday photos
+n|look up today's exchange rate
+n|who wrote Hamlet
+n|how many seconds in a day
+n|nudge me about the electricity bill on Friday
+n|30 minutes of studying
+n|tidy up my desktop
+n|erase everything in my documents
+n|send an email to my landlord

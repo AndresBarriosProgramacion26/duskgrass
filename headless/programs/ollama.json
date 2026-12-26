@@ -1,0 +1,56 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "about": "The AI models that run on this PC",
+  "talk": "web",
+  "url": "http://127.0.0.1:11434",
+  "places": ["%LOCALAPPDATA%\\Programs\\Ollama\\ollama.exe"],
+  "exe": "ollama",
+  "start": { "args": ["serve"], "ready": "/api/version", "idleMinutes": 10, "busy": { "get": "/api/ps", "list": "models" } },
+  "touches": { "net": ["this-pc"], "run": ["ollama"], "uses": ["gpu"] },
+  "abilities": [
+    {
+      "id": "loaded",
+      "says": "see which of this PC's AI models are in memory now, using graphics card memory",
+      "level": "reads",
+      "label": "In memory",
+      "steps": [{ "get": "/api/ps" }],
+      "stopped": "No model is in memory, because Ollama is not running",
+      "show": {
+        "title": "Models in memory",
+        "rows": "models",
+        "name": "{name}",
+        "detail": "{size_vram|bytes} on the graphics card",
+        "empty": "No model is in memory",
+        "row": { "free": "{name}" },
+        "buttons": ["models"]
+      }
+    },
+    {
+      "id": "models",
+      "says": "list the AI models kept on this PC",
+      "level": "reads",
+      "label": "All models",
+      "starts": true,
+      "steps": [{ "get": "/api/tags" }],
+      "show": {
+        "title": "Models on this PC",
+        "rows": "models",
+        "name": "{name}",
+        "detail": "{size|bytes}",
+        "empty": "No models are on this PC",
+        "buttons": ["loaded"]
+      }
+    },
+    {
+      "id": "free",
+      "says": "take one AI model out of memory, to give the graphics card its memory back. Name is the model, exactly as listed",
+      "level": "runs",
+      "label": "Free the memory",
+      "takes": { "match": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$" },
+      "steps": [{ "post": "/api/generate", "body": { "model": "{name}", "keep_alive": 0 } }],
+      "stopped": "No model is in memory, because Ollama is not running",
+      "done": "That model is out of memory"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: fall-back
+
+# Breaks Duskgrass on purpose on Windows. It costs more minutes than the other checks, so it runs only when asked for by
+# hand. Day to day, Windows testing is done on the simulated Windows.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fallback-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  breaks:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: ./test/fallback.ps1
+        shell: pwsh

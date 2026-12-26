@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Duskgrass</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="system.css">
+<link rel="stylesheet" href="start.css">
+<link rel="stylesheet" href="blocks.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="access.css">
+<body>
+<div id="shade"></div>
+<main id="stage">
+  <section id="time"><div id="clock"></div><div id="date"></div></section>
+
+  <section id="glance" class="view" inert>
+    <div id="corner"><button id="pcmap" class="quiet">PC map</button><button id="world" class="quiet">World</button><button id="notes" class="quiet">Notes</button><button id="settings" class="quiet">Settings</button><button id="hide" class="quiet"></button><button id="leave" class="quiet" aria-haspopup="menu" aria-expanded="false">Power</button></div>
+    <div id="today"></div>
+    <div id="areas"></div>
+    <div id="windows"></div>
+    <nav id="modes" aria-label="Modes"></nav>
+    <div id="finder"><div id="results" role="listbox"></div><div id="reply" role="status"></div><input id="find" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Ask, find or open anything" autocomplete="off" spellcheck="false" aria-label="Ask, find or open anything" aria-controls="results"><button id="talk" hidden>Speak</button></div>
+  </section>
+
+  <section id="open" class="view" inert></section>
+  <section id="look" aria-label="What is in the file" hidden></section>
+  <div id="labels"></div>
+</main>
+<section id="games" class="view" inert></section>
+<section id="map" class="view" inert></section>
+<div id="say" role="status"></div>
+<div id="where" class="hear" aria-live="polite"></div>
+<div id="jobs" role="status" hidden></div>
+<div id="asks" hidden></div>
+<script src="health.js"></script>
+<script src="grass.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>
