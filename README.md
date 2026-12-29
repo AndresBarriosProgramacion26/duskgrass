@@ -6,7 +6,9 @@ Something is different and you don't know what. Duskgrass looks over your settin
 
 ![The Go back page: a changed default printer with a button to put it back, above a changed DNS address and a new startup program](docs/media/changed.jpg)
 
-**[Get the beta](../../releases)** · [Watch the film, 24 seconds](docs/media/film.mp4) · [How it works](docs/HOW-IT-WORKS.md)
+**[Try it in your browser](https://duskgrass.github.io/duskgrass/try/)** (made-up data, nothing to install) · **[Get the beta](../../releases)** for Windows 11 · [Watch the film, 24 seconds](docs/media/film.mp4) · [How it works](docs/HOW-IT-WORKS.md)
+
+Free and open source (MIT). No account needed.
 
 ![A lost-property flyer taped to red grass: Lost, one evening](docs/media/lost.jpg)
 
@@ -27,8 +29,6 @@ Every day is a blade of grass. Everything you finish is a flower. None of them w
 Ask for your downloads to be put away. You see the list before anything moves, and one Undo brings it back.
 
 ![A list of files and where each would go, before anything moves](docs/media/put-away.jpg)
-
-It is early, built by one person with AI, and much of it has not been proven yet. Every picture here is drawn with made-up data.
 
 ## What works
 
@@ -123,6 +123,10 @@ A released build looks once a day for a newer version by asking GitHub for the l
 ## Remove it
 
 Remove it from Installed apps, or run `Duskgrass.exe --uninstall`. Removing it first puts back every part of Windows you switched off in it.
+
+## Tell me where it breaks
+
+A report from a real PC is the most useful thing you can send. [Say what happened in the welcome thread](../../discussions/6), or [report a bug](../../issues/new/choose). To write code, pick a [first task](docs/STARTER-TASKS.md). To hear about the next build, press Watch, then Custom, then Releases.
 
 ## More
 
