@@ -9,6 +9,9 @@ updates:
         patterns: ['*']
   - package-ecosystem: gomod
     directories: [/, /hear]
+    ignore:
+      # its version has to move together with hear/build.sh
+      - dependency-name: github.com/k2-fsa/sherpa-onnx-go-windows
     schedule:
       interval: monthly
     groups:
