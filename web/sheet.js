@@ -30,7 +30,18 @@ export function asking(kit) {
   const close = () => { turn++; now = { engine: now?.engine }; told = []; typed = busy = ''; post('sheet/close', {}); draw(); };
 
   const number = c => /^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(c);
-  const pretty = c => / 00:00:00$/.test(c) ? c.slice(0, -9) : number(c) && !/e/i.test(c) && !/^-?0\d/.test(c) ? c.replace(/^(-?\d+)/, n => n.length > 4 ? Number(n).toLocaleString('en-US') : n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : c;
+  const format = new Intl.NumberFormat();
+  const digit = new Intl.NumberFormat(undefined, { useGrouping: false });
+  const decimal = format.formatToParts(1.1).find(p => p.type === 'decimal').value;
+  const pretty = c => {
+    if (/ 00:00:00$/.test(c)) return c.slice(0, -9);
+    if (!number(c) || /e/i.test(c) || /^-?0\d/.test(c)) return c;
+    const [whole, fraction = ''] = c.split('.');
+    // Keep the exact digits DuckDB returned, even beyond the safe range of Number.
+    const tail = fraction.replace(/0+$/, '');
+    const head = format.format(whole === '-0' ? -0 : BigInt(whole));
+    return head + (tail ? decimal + tail.replace(/\d/g, n => digit.format(Number(n))) : '');
+  };
   /* a figure in doubt is not shown as an answer: why comes first, and the figure only when asked for, small */
   function doubtful(a) {
     return el('div', 'sheetdoubt', null, el('p', 'need', 'No sure answer'), ...a.doubt.map(d => el('p', '', d)),
@@ -69,7 +80,7 @@ export function asking(kit) {
       under = busy || 'Drop a CSV or Excel file anywhere here. It stays on this PC';
       body = busy ? [] : [el('div', 'buttons', null, pick, button('btn main', 'Choose a file', () => pick.click()))];
     } else {
-      under = `${now.name}, ${now.rows.toLocaleString('en-US')} ${now.rows === 1 ? 'row' : 'rows'}`;
+      under = `${now.name}, ${format.format(now.rows)} ${now.rows === 1 ? 'row' : 'rows'}`;
       const i = el('input', 'name'); i.value = typed; i.placeholder = 'Ask about it, such as total amount for each month'; i.setAttribute('aria-label', 'Question about the spreadsheet'); i.maxLength = 2000;
       i.addEventListener('input', () => { typed = i.value; });
       i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') ask(); if (e.key === 'Escape') i.blur(); });

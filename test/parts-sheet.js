@@ -37,4 +37,21 @@ module.exports = ({ group, check, answers, sent, state }) => group('sheet', asyn
   await q.click('.area >> nth=5'); await q.locator('#open .files .open', { hasText: 'orders.csv' }).click(); await q.getByRole('button', { name: 'Ask about it' }).click(); await q.waitForSelector('.sheetask');
   check('a spreadsheet on the Files page can be asked about', sent.some(s => s[0] === 'sheet/file' && s[1].name === 'orders.csv') && /orders\.csv, 1 row/.test(await q.innerText('#open')), await q.innerText('#open'));
   await q.close();
+
+  // The same data should follow the window's language, including decimals.
+  have = { engine: true, name: 'orders.csv', rows: 1200, cols: ['Amount'] };
+  answers['sheet/ask'] = () => ({ said: 'Adds Amount', query: 'SELECT 1', cols: ['Total'], rows: [['9007199254740993.50']] });
+  for (const [locale, count, figure] of [
+    ['en-US', '1,200 rows', '9,007,199,254,740,993.5'],
+    ['de-DE', '1.200 rows', '9.007.199.254.740.993,5'],
+  ]) {
+    const local = await page('/', 1920, 1080, locale);
+    await local.evaluate(() => receive('page', 'sheet'));
+    await local.waitForSelector('.sheetask');
+    check(locale + ' groups the row count', (await local.innerText('#open')).includes(count));
+    await local.fill('.sheetask input', 'total amount'); await local.keyboard.press('Enter');
+    await local.waitForSelector('.sheetone');
+    check(locale + ' formats an exact large answer', (await local.innerText('.sheetone b')) === figure, await local.innerText('.sheetone b'));
+    await local.close();
+  }
 });

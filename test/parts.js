@@ -48,7 +48,7 @@ require('fs').readdirSync(__dirname).filter(f => /^parts-.*\.js$/.test(f)).forEa
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
-  const page = async (at = '/', w = 1920, h = 1080) => { const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: 'Asia/Colombo' }); p.setDefaultTimeout(6000); p.on('pageerror', e => { bad++; console.log('ERROR', e.message); }); p.on('console', m => m.type() === 'error' && !/422/.test(m.text()) && !/favicon/.test(m.location().url) && (bad++, console.log('ERROR', m.text().slice(0, 200), m.location().url)));
+  const page = async (at = '/', w = 1920, h = 1080, locale = 'en-US') => { const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: 'Asia/Colombo', locale }); p.setDefaultTimeout(6000); p.on('pageerror', e => { bad++; console.log('ERROR', e.message); }); p.on('console', m => m.type() === 'error' && !/422/.test(m.text()) && !/favicon/.test(m.location().url) && (bad++, console.log('ERROR', m.text().slice(0, 200), m.location().url)));
     await p.goto(`http://127.0.0.1:${srv.address().port}${at}?step&real&demo=${encodeURIComponent('2026-12-23T10:24:00+05:30')}`); await p.waitForFunction('window.receive'); await p.evaluate(s => receive('state', s), state); return p; };
   // AXE=1 also has axe-core (MPL 2.0, `npm i axe-core` where the tests run) look over every page a picture is taken of, for
   // what a screen reader or a person with weak sight would trip over
